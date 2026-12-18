@@ -203,11 +203,27 @@ class PortfolioEditorial
     }
 
     /** Translated arrays are merged unless $replace, so a partial value never erases the other language. */
+    private static function canonical(mixed $value): mixed
+    {
+        if (! is_array($value)) {
+            return $value;
+        }
+        if (! array_is_list($value)) {
+            ksort($value);
+        }
+
+        return array_map(self::canonical(...), $value);
+    }
+
     private function saveChanged(Model $record, array $fields, bool $replace = false): int
     {
         foreach ($fields as $field => $value) {
             $current = $record->getAttribute($field);
-            $record->setAttribute($field, ! $replace && is_array($value) && is_array($current) ? array_replace($current, $value) : $value);
+            $value = ! $replace && is_array($value) && is_array($current) ? array_replace($current, $value) : $value;
+            // PostgreSQL JSONB reorders object keys, so compare JSON values regardless of key order.
+            if (! $record->exists || self::canonical($value) !== self::canonical($current)) {
+                $record->setAttribute($field, $value);
+            }
         }
         if ($record->exists && ! $record->isDirty()) {
             return 0;

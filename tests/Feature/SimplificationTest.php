@@ -55,7 +55,7 @@ class SimplificationTest extends TestCase
         $this->post('/admin/projects', ['title' => ['fr' => 'Étude de cas réelle', 'en' => 'Real case study'], 'slug' => ['fr' => '', 'en' => ''],
             'excerpt' => ['fr' => 'Résumé', 'en' => 'Summary'], 'description' => ['fr' => 'Description', 'en' => 'Description'],
             'status' => 'draft', 'sort_order' => 5, 'published_at' => null, 'featured' => false, 'confidential' => false])->assertSessionHasNoErrors();
-        $this->assertSame(['fr' => 'etude-de-cas-reelle', 'en' => 'real-case-study'], Project::where('slug->en', 'real-case-study')->firstOrFail()->slug);
+        $this->assertEquals(['fr' => 'etude-de-cas-reelle', 'en' => 'real-case-study'], Project::where('slug->en', 'real-case-study')->firstOrFail()->slug);
     }
 
     public function test_overview_charts_audience_since_the_first_visit(): void

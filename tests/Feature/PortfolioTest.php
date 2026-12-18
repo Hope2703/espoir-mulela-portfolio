@@ -243,7 +243,7 @@ class PortfolioTest extends TestCase
     public function test_upload_alt_order_and_safe_deletion(): void
     {
         $this->actingAs($this->admin());
-        $p = Project::where('confidential', false)->first();
+        $p = Project::where('confidential', false)->where('status', 'published')->orderBy('id')->firstOrFail();
         $this->post('/admin/media', ['owner_type' => 'project', 'owner_id' => $p->id, 'type' => 'cover', 'sort_order' => 0, 'alt' => ['fr' => 'Aperçu', 'en' => 'Preview'], 'file' => UploadedFile::fake()->image('../../evil.jpg', 400, 400)])->assertSessionHasNoErrors();
         $media = $p->media()->reorder()->latest('id')->first();
         $this->assertStringStartsWith('uploads/project/', $media->path);
@@ -333,7 +333,7 @@ class PortfolioTest extends TestCase
         $publication = Publication::create(['title' => ['fr' => 'Note', 'en' => 'Note'], 'slug' => ['fr' => 'note-admin', 'en' => 'admin-note'], 'excerpt' => ['fr' => 'Résumé', 'en' => 'Summary'], 'body' => ['fr' => 'Texte', 'en' => 'Text'], 'status' => 'draft']);
         $this->seed(PortfolioContentSeeder::class);
         $this->assertSame('WhaSend', $p->fresh()->title['fr']);
-        $this->assertSame(['fr' => 'whasend-fr', 'en' => 'whasend-en'], $p->fresh()->slug);
+        $this->assertEquals(['fr' => 'whasend-fr', 'en' => 'whasend-en'], $p->fresh()->slug);
         $this->assertSame($media, $p->media()->pluck('id')->all());
         $this->assertTrue($publication->fresh()->exists);
         $this->assertDatabaseCount('projects', 11);
