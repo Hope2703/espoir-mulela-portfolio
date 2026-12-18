@@ -20,8 +20,8 @@
       "en": "Kinshasa, Democratic Republic of the Congo"
     },
     "introduction": {
-      "fr": "Je pars du besoin métier pour construire des solutions numériques utiles, fiables et évolutives. De la première discussion à la mise en production, je relie les usages, le code et les systèmes.",
-      "en": "I start with the business need to build useful, reliable digital solutions that can evolve. From the first conversation to production, I connect people’s workflows, code and systems."
+      "fr": "Je conçois des applications web et mobiles, de la première discussion à la mise en production. Je me spécialise aujourd’hui en données et en intelligence artificielle chez Kadea Academy.",
+      "en": "I build web and mobile applications, from the first conversation to production. I am now specialising in data and artificial intelligence at Kadea Academy."
     },
     "portrait": {
       "src": "/images/profile/espoir-mulela.jpg",
@@ -32,56 +32,84 @@
       "width": 1707,
       "height": 2560,
       "kind": "portrait"
+    },
+    "professional_title": {
+      "fr": "Développeur full-stack / Cofondateur d’Axum Industries",
+      "en": "Full-stack developer / Co-founder of Axum Industries"
+    },
+    "seo_title": {
+      "fr": "Développeur full-stack · Cofondateur d’Axum Industries",
+      "en": "Full-stack developer · Co-founder of Axum Industries"
+    },
+    "now_building": {
+      "fr": "WhaSend, notre API de notifications WhatsApp et web push, déjà en service, et CulinaPOS, prête pour sa mise en production.",
+      "en": "WhaSend, our WhatsApp and web push notification API, already in use, and CulinaPOS, ready for launch."
+    },
+    "now_learning": {
+      "fr": "La formation Développeur IA à Kadea Academy : pipelines ETL, web scraping, modèles Hugging Face, puis un projet final.",
+      "en": "The AI Developer programme at Kadea Academy: ETL pipelines, web scraping, Hugging Face models, then a final project."
+    },
+    "now_open": {
+      "fr": "Aux missions freelance, aux postes et aux collaborations.",
+      "en": "Freelance missions, roles and collaborations."
     }
   },
   "experiences": [
     {
       "organization": "Axum Industries",
-      "role": {
-        "fr": "Cofondateur · Ingénieur logiciel · Responsable technique",
-        "en": "Co-founder · Software Engineer · Technical Lead"
-      },
-      "description": {
-        "fr": "Construire des produits et donner une direction technique à une initiative entrepreneuriale.",
-        "en": "Building products and shaping the technical direction of an entrepreneurial initiative."
-      },
-      "contributions": [
-        {
-          "fr": "Conception de produits numériques, développement backend et full-stack.",
-          "en": "Digital product design, backend and full-stack development."
-        },
-        {
-          "fr": "Architecture applicative, modélisation des données et déploiement.",
-          "en": "Application architecture, data modelling and deployment."
-        }
-      ]
-    },
-    {
-      "organization": "Esikanayo",
+      "period": "2025 →",
+      "current": true,
       "role": {
         "fr": "Cofondateur · Ingénieur logiciel",
         "en": "Co-founder · Software Engineer"
       },
       "description": {
-        "fr": "Accompagner la digitalisation, du besoin exprimé à une plateforme utilisable.",
-        "en": "Supporting digitalisation, from a stated need to a usable platform."
+        "fr": "Créer et faire grandir nos propres produits numériques, en équipe.",
+        "en": "Building and growing our own digital products as a team."
       },
       "contributions": [
         {
-          "fr": "Analyse des besoins et conception de plateformes web.",
-          "en": "Requirements analysis and web platform design."
+          "fr": "Codéveloppement de WhaSend, MaliyaFlow et CulinaPOS en équipe.",
+          "en": "Co-developed WhaSend, MaliyaFlow and CulinaPOS as a team."
         },
         {
-          "fr": "Développement, accompagnement technique, déploiement et maintenance.",
-          "en": "Development, technical support, deployment and maintenance."
+          "fr": "Conduite de ces produits de la conception à la mise en production.",
+          "en": "Took these products from design to production."
+        }
+      ]
+    },
+    {
+      "organization": "Esikanayo",
+      "period": "2023 →",
+      "current": true,
+      "role": {
+        "fr": "Cofondateur · Responsable technique",
+        "en": "Co-founder · Technical Lead"
+      },
+      "description": {
+        "fr": "Accompagner des organisations dans leur digitalisation, du besoin exprimé au site en ligne.",
+        "en": "Helping organisations go digital, from the stated need to a live website."
+      },
+      "contributions": [
+        {
+          "fr": "Analyse des besoins des clients et conception de leurs solutions web.",
+          "en": "Analysed client needs and designed their web solutions."
+        },
+        {
+          "fr": "Développement et déploiement de sites, dont Agriculture Pour Tous.",
+          "en": "Built and deployed websites, including Agriculture Pour Tous."
+        },
+        {
+          "fr": "Pilotage des projets techniques et respect des délais.",
+          "en": "Led technical projects and kept them on schedule."
         }
       ]
     },
     {
       "organization": "Taprinella Logistic SARL",
       "role": {
-        "fr": "Développeur logiciel",
-        "en": "Software Developer"
+        "fr": "Développeur full-stack",
+        "en": "Full-stack developer"
       },
       "description": {
         "fr": "Participation au développement et à l’évolution de solutions logicielles métier, dans un environnement professionnel exigeant en matière de qualité, de rigueur technique et de confidentialité.",
@@ -91,49 +119,59 @@
         "fr": "Participation au développement et à l’évolution de solutions logicielles métier, dans un environnement professionnel exigeant en matière de qualité, de rigueur technique et de confidentialité.",
         "en": "Contributing to the development and evolution of business software solutions in a professional environment emphasizing technical quality, reliability, and confidentiality."
       },
-      "contributions": []
+      "contributions": [],
+      "period": "2024 – 2026",
+      "current": false
     },
     {
       "organization": "Ministère des Finances — RDC",
+      "period": "2024",
+      "current": false,
       "role": {
-        "fr": "Stage en informatique",
-        "en": "IT internship"
+        "fr": "Stagiaire IT",
+        "en": "IT intern"
       },
       "description": {
-        "fr": "Une expérience de l’informatique au contact des utilisateurs dans un contexte institutionnel.",
-        "en": "An experience of IT close to users in an institutional setting."
+        "fr": "Le support informatique au contact des utilisateurs, dans une administration publique.",
+        "en": "Hands-on IT support for users in a public administration."
       },
       "contributions": [
         {
-          "fr": "Support informatique, maintenance et assistance technique aux utilisateurs.",
-          "en": "IT support, maintenance and technical assistance for users."
+          "fr": "Assistance aux utilisateurs pour leurs problèmes informatiques.",
+          "en": "Helped users solve their IT problems."
+        },
+        {
+          "fr": "Maintenance du parc informatique.",
+          "en": "Maintained the IT equipment."
         }
       ]
     }
   ],
   "education": [
     {
-      "organization": "Université Protestante au Congo — UPC",
-      "period": "2021–2025",
+      "organization": "Kadea Academy",
+      "period": "2026 →",
+      "current": true,
       "title": {
-        "fr": "Licence (Bac+4) — Ingénierie logicielle",
-        "en": "Licence (Bac+4) — Software Engineering"
+        "fr": "Développeur IA",
+        "en": "AI Developer"
       },
       "description": {
-        "fr": "Diplôme obtenu avec la mention Bien. Formation universitaire en algorithmique, programmation, conception et architecture logicielle, bases de données et développement d'applications.",
-        "en": "Four-year university programme completed with the distinction “Bien”, covering algorithms, programming, software design, databases, and application development."
+        "fr": "Formation en cours : Python, Flask, Pandas, SQL, pipelines ETL, web scraping et modèles Hugging Face. Projets réalisés : ForexAnalytics et un scraper éthique. Le projet final sera soutenu prochainement.",
+        "en": "Ongoing programme: Python, Flask, Pandas, SQL, ETL pipelines, web scraping and Hugging Face models. Projects so far: ForexAnalytics and an ethical web scraper. The final project will be defended soon."
       }
     },
     {
-      "organization": "Kadea Academy",
-      "period": "2026",
+      "organization": "Université Protestante au Congo — UPC",
+      "period": "2021 – 2025",
+      "current": false,
       "title": {
-        "fr": "Formation en développement d'intelligence artificielle",
-        "en": "Artificial Intelligence Development Programme"
+        "fr": "Licence en ingénierie logicielle",
+        "en": "Bachelor’s degree in software engineering"
       },
       "description": {
-        "fr": "Spécialisation en cours chez Kadea Academy, dans la continuité de mon parcours en ingénierie logicielle. Après les fondamentaux de Python, de l'algorithmique et du développement d'API, mes apprentissages portent désormais sur les pipelines ETL, le traitement des données avec Pandas, la modélisation relationnelle, SQL et PostgreSQL. Des projets comme ForexAnalytics me permettent d'appliquer ces concepts dans des situations concrètes.",
-        "en": "My AI Developer training at Kadea Academy builds on my software engineering background. After strengthening my skills in Python, algorithms, object-oriented programming, and API development, I am now working with ETL pipelines, SQL, PostgreSQL, Pandas, and Flask. Through projects such as ForexAnalytics, I explore data extraction, transformation, and API integration. Machine Learning, Deep Learning, and NLP are upcoming stages of my training."
+        "fr": "Diplôme obtenu avec la mention Bien : algorithmique, programmation, conception logicielle, bases de données et développement d’applications.",
+        "en": "Graduated with the distinction “Bien”: algorithms, programming, software design, databases and application development."
       }
     },
     {
@@ -145,7 +183,8 @@
       "description": {
         "fr": "Un parcours linguistique pour travailler, apprendre et échanger dans un contexte international.",
         "en": "Language training to work, learn and communicate internationally."
-      }
+      },
+      "current": false
     }
   ],
   "activities": [
@@ -167,8 +206,8 @@
         "en": "Kinshasa, Democratic Republic of the Congo"
       },
       "description": {
-        "fr": "Cette formation s’inscrit dans la continuité de mon parcours en ingénierie logicielle.\n\n## Travaux actuels\n\nAprès avoir approfondi Python, la programmation orientée objet, l’algorithmique et le développement d’API, je travaille sur les pipelines ETL (extraction, transformation et chargement), le traitement des données avec Pandas et la modélisation relationnelle avec SQL et PostgreSQL. J’aborde également l’intégration d’API externes et le développement backend avec Flask.\n\n### ForexAnalytics\n\nCe projet pratique me permet d’appliquer ces notions à l’extraction et à la transformation de données ainsi qu’à l’intégration d’API.\n\n## Prochaines étapes\n\nLe Machine Learning, le Deep Learning et le traitement du langage naturel (NLP) font partie des prochaines étapes du parcours.",
-        "en": "This programme builds on my software engineering background.\n\n## Current work\n\nAfter strengthening my skills in Python, object-oriented programming, algorithms, and API development, I am working on ETL pipelines (extract, transform, load), data processing with Pandas, and relational modelling with SQL and PostgreSQL. I am also exploring external API integration and backend development with Flask.\n\n### ForexAnalytics\n\nThis practical project lets me apply these concepts to data extraction, transformation, and API integration.\n\n## Upcoming stages\n\nMachine Learning, Deep Learning, and Natural Language Processing (NLP) are upcoming stages of the programme."
+        "fr": "Formation de neuf mois chez Kadea Academy, commencée en juillet 2026, dans la continuité de mon parcours en ingénierie logicielle.\n\n## Ce que j’ai pratiqué\n\n- Python, la programmation orientée objet et l’algorithmique.\n- Les pipelines ETL avec Pandas et une API Flask, dans le projet ForexAnalytics.\n- La collecte de données avec un scraper éthique en Python et BeautifulSoup.\n- SQL et la modélisation relationnelle.\n\n## En ce moment\n\nJ’explore les modèles Hugging Face. La formation se conclut par un projet final, que je soutiendrai prochainement.",
+        "en": "A nine-month programme at Kadea Academy, started in July 2026, building on my software engineering background.\n\n## What I have practised\n\n- Python, object-oriented programming and algorithms.\n- ETL pipelines with Pandas and a Flask API, in the ForexAnalytics project.\n- Data collection with an ethical web scraper in Python and BeautifulSoup.\n- SQL and relational modelling.\n\n## Right now\n\nI am exploring Hugging Face models. The programme ends with a final project, which I will defend soon."
       }
     }
   ],
@@ -177,152 +216,78 @@
       "organization": "Duolingo",
       "title": "Duolingo English Test",
       "detail": {
-        "fr": "Score 110/160 · Niveau B2",
-        "en": "Score 110/160 · B2 level"
+        "fr": "110/160 · Niveau B2 · Novembre 2025",
+        "en": "110/160 · B2 level · November 2025"
       }
     },
     {
       "organization": "ANSSI",
       "title": "SecNumAcadémie",
       "detail": {
-        "fr": "Fondamentaux de cybersécurité, protection des données et sécurité des accès.",
-        "en": "Cybersecurity foundations, data protection and access security."
+        "fr": "Fondamentaux de la cybersécurité · Septembre 2025",
+        "en": "Cybersecurity fundamentals · September 2025"
       }
     }
   ],
   "skills": [
     {
       "title": {
-        "fr": "Applications & produits",
-        "en": "Applications & products"
+        "fr": "Développement web",
+        "en": "Web development"
       },
       "description": {
-        "fr": "Concevoir des parcours lisibles et des outils adaptés aux usages métier.",
-        "en": "Designing clear user journeys and tools suited to business workflows."
-      },
-      "tools": [
-        "Laravel",
-        "React",
-        "TypeScript",
-        "JavaScript"
-      ]
-    },
-    {
-      "title": {
-        "fr": "Backend & données",
-        "en": "Backend & data"
-      },
-      "description": {
-        "fr": "Structurer la logique métier, les API et les données qui font fonctionner le produit.",
-        "en": "Structuring the business logic, APIs and data behind a product."
+        "fr": "Des applications web et mobiles, de l’interface à l’API.",
+        "en": "Web and mobile applications, from the interface to the API."
       },
       "tools": [
         "PHP",
+        "Laravel",
+        "React",
         "Node.js",
-        "SQL",
+        "JavaScript",
+        "TypeScript",
         "API REST"
       ]
     },
     {
       "title": {
-        "fr": "Systèmes & exploitation",
-        "en": "Systems & operations"
+        "fr": "Données & IA",
+        "en": "Data & AI"
       },
       "description": {
-        "fr": "Relier développement, déploiement, maintenance et sécurité applicative.",
-        "en": "Connecting development, deployment, maintenance and application security."
+        "fr": "Pipelines ETL, analyse de données et intégration de modèles, en formation chez Kadea Academy.",
+        "en": "ETL pipelines, data analysis and model integration, learned at Kadea Academy."
       },
       "tools": [
-        "Git",
-        "Linux",
-        "Windows Server",
-        "Déploiement / Deployment"
+        "Python",
+        "Flask",
+        "Pandas",
+        "SQL",
+        "Web scraping",
+        "Hugging Face"
       ]
     },
     {
       "title": {
-        "fr": "IA & Data",
-        "en": "AI & Data"
+        "fr": "Bases de données & outils",
+        "en": "Databases & tools"
       },
       "description": {
-        "fr": "Chez Kadea Academy, je travaille sur les pipelines ETL, le traitement de données et l’intégration d’API. ForexAnalytics est un projet pratique de cette formation en cours.",
-        "en": "At Kadea Academy, I am working on ETL pipelines, data processing, and API integration. ForexAnalytics is a practical project in this ongoing training programme."
+        "fr": "Modéliser les données et travailler proprement en équipe.",
+        "en": "Modelling data and working cleanly as a team."
       },
       "tools": [
-        "Python",
-        "Algorithmique / Algorithms",
-        "ETL",
-        "Pandas",
-        "SQL",
         "PostgreSQL",
-        "Flask"
+        "MySQL",
+        "Git",
+        "GitHub"
       ]
     }
   ],
   "projects": [
     {
-      "id": "culinapos",
-      "slug": "culinapos",
-      "title": {
-        "fr": "CulinaPOS",
-        "en": "CulinaPOS"
-      },
-      "shortDescription": {
-        "fr": "Réunir les commandes, la caisse et les stocks dans un produit pensé pour le terrain.",
-        "en": "Bringing orders, point of sale and inventory together in a product built for real operations."
-      },
-      "description": {
-        "fr": "Une plateforme de gestion de restaurant : menus, commandes, caisse, stocks, clients et rapports d’activité.",
-        "en": "Restaurant management: menus, orders, point of sale, inventory, customers and reporting."
-      },
-      "role": {
-        "fr": "Développement d’un produit SaaS métier dans l’écosystème Axum Industries.",
-        "en": "Business SaaS product development within the Axum Industries ecosystem."
-      },
-      "context": {
-        "fr": "Faire fonctionner les commandes, la caisse et les stocks comme un ensemble cohérent.",
-        "en": "Make orders, payments and inventory work as one coherent system."
-      },
-      "media": [
-        {
-          "src": "/images/projects/culinapos/public-preview.jpg",
-          "alt": {
-            "fr": "Capture réelle de la présentation publique de CulinaPOS et de son aperçu de tableau de bord.",
-            "en": "Actual capture of CulinaPOS’s public presentation and dashboard preview."
-          },
-          "width": 1265,
-          "height": 712,
-          "kind": "screenshot",
-          "type": "cover"
-        }
-      ],
-      "links": [],
-      "featured": true,
-      "confidential": false
-    },
-    {
       "id": "whasend",
       "slug": "whasend",
-      "title": {
-        "fr": "WhatsApp Sender",
-        "en": "WhatsApp Sender"
-      },
-      "shortDescription": {
-        "fr": "Connecter les applications métier aux conversations WhatsApp.",
-        "en": "Connecting business applications to WhatsApp conversations."
-      },
-      "description": {
-        "fr": "Intégration WhatsApp, planification et automatisation des notifications. Le produit est également connu sous le nom Whasend.",
-        "en": "WhatsApp integration, scheduling and automated notifications. The product is also known as Whasend."
-      },
-      "role": {
-        "fr": "Développement d’une solution d’automatisation de messagerie.",
-        "en": "Development of a messaging automation solution."
-      },
-      "context": {
-        "fr": "Intégrer les notifications et les envois de messages aux processus applicatifs.",
-        "en": "Integrate notifications and messages into application workflows."
-      },
       "media": [
         {
           "src": "/images/projects/whasend/public-preview.jpg",
@@ -336,29 +301,43 @@
           "type": "cover"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "type": "official",
+          "url": "https://whasend.net/"
+        }
+      ],
       "featured": true,
-      "confidential": false
+      "confidential": false,
+      "status": "published",
+      "stage": {
+        "fr": "En service",
+        "en": "In use"
+      },
+      "role": {
+        "fr": "Cofondateur d’Axum Industries, je conçois et développe WhaSend avec notre équipe : architecture, API, console et intégrations.",
+        "en": "As co-founder of Axum Industries, I design and build WhaSend with our team: architecture, API, console and integrations."
+      },
+      "title": {
+        "fr": "WhaSend",
+        "en": "WhaSend"
+      },
+      "shortDescription": {
+        "fr": "API d’envoi et de suivi de notifications WhatsApp et web push.",
+        "en": "An API to send and track WhatsApp and web push notifications."
+      },
+      "context": {
+        "fr": "Les applications d’entreprise doivent prévenir leurs clients là où ils lisent leurs messages, sans développer chaque intégration WhatsApp à la main.",
+        "en": "Business applications need to reach customers where they actually read their messages, without building every WhatsApp integration by hand."
+      },
+      "description": {
+        "fr": "## Ce que nous avons construit\n\n- Une API unique, protégée par clé, pour envoyer des messages WhatsApp (texte, images, PDF) et des notifications push web.\n- Une file d’envoi avec suivi des statuts et des webhooks signés (HMAC-SHA256), rejoués en cas d’échec.\n- Une boîte de réception partagée et un chatbot, par règles ou à partir d’une base de connaissances, avec transfert vers un humain.\n- Une console qui retrace chaque message, avec un code d’erreur explicite en cas d’échec.\n\n## En service\n\nWhaSend est déjà utilisé en production : une seule instance a traité plus de 19 000 messages.\n\n**Technologies :** Laravel, React, Inertia, TypeScript, Tailwind CSS.",
+        "en": "## What we built\n\n- A single keyed API to send WhatsApp messages (text, images, PDFs) and web push notifications.\n- A sending queue with status tracking and signed webhooks (HMAC-SHA256), retried on failure.\n- A shared inbox and a chatbot, driven by rules or a knowledge base, with hand-off to a person.\n- A console that traces every message, with an explicit error code when something fails.\n\n## In use\n\nWhaSend already runs in production: a single instance has handled more than 19,000 messages.\n\n**Stack:** Laravel, React, Inertia, TypeScript, Tailwind CSS."
+      }
     },
     {
       "id": "maliyaflow",
       "slug": "maliyaflow",
-      "title": {
-        "fr": "MaliyaFlow",
-        "en": "MaliyaFlow"
-      },
-      "shortDescription": {
-        "fr": "Finances personnelles, tâches et routines dans une application iOS.",
-        "en": "Personal finances, tasks and routines in an iOS application."
-      },
-      "description": {
-        "fr": "MaliyaFlow réunit un aperçu des transactions et du budget, un calendrier de tâches et un espace de conseils et de routines.\n\n## Un aperçu des finances\n\nL’accueil donne accès aux transactions, au budget, aux catégories et aux comptes. L’espace Performances permet de choisir entre le franc congolais (CDF) et le dollar américain (USD).\n\n## Des tâches aux habitudes\n\nLe calendrier permet de parcourir les jours et leurs tâches. L’espace Croissance regroupe des conseils financiers et un espace dédié aux routines.\n\n## Suivre sa progression\n\nL’écran Performances présente un score global, les jours actifs, la progression de niveau et des indicateurs de discipline et de santé financière.",
-        "en": "MaliyaFlow brings together a transaction and budget overview, a task calendar, and an area for guidance and routines.\n\n## A financial overview\n\nThe home screen provides access to transactions, budget, categories and accounts. The Performance area includes a CDF / USD selector.\n\n## From tasks to habits\n\nThe calendar lets users browse days and their tasks. The Growth area brings together financial guidance and a dedicated entry for routines.\n\n## Tracking progress\n\nThe Performance screen displays an overall score, active days, level progression, and discipline and financial health indicators."
-      },
-      "context": {
-        "fr": "Suivre son argent et organiser son quotidien depuis une même application.",
-        "en": "Keeping track of money and organising everyday life in one application."
-      },
       "media": [
         {
           "src": "/images/projects/maliyaflow/home.jpeg",
@@ -416,33 +395,154 @@
           "type": "mobile"
         }
       ],
+      "links": [
+        {
+          "type": "official",
+          "url": "https://apps.apple.com/app/id6790174484"
+        }
+      ],
+      "featured": true,
+      "confidential": false,
+      "status": "published",
+      "stage": {
+        "fr": "Sur l’App Store",
+        "en": "On the App Store"
+      },
+      "role": {
+        "fr": "Cofondateur d’Axum Industries, j’ai conçu et développé MaliyaFlow avec notre équipe, jusqu’à sa publication sur l’App Store.",
+        "en": "As co-founder of Axum Industries, I designed and built MaliyaFlow with our team, through to its App Store release."
+      },
+      "title": {
+        "fr": "MaliyaFlow",
+        "en": "MaliyaFlow"
+      },
+      "shortDescription": {
+        "fr": "Application iOS pour gérer budgets, dépenses en CDF et USD, tâches et routines.",
+        "en": "An iOS app for budgets, spending in CDF and USD, tasks and routines."
+      },
+      "context": {
+        "fr": "Suivre son argent, organiser ses tâches et tenir ses habitudes demande souvent trois applications différentes.",
+        "en": "Tracking money, planning tasks and keeping habits often takes three separate apps."
+      },
+      "description": {
+        "fr": "## Ce que nous avons construit\n\n- Le suivi des revenus et des dépenses par comptes et catégories, en franc congolais (CDF) et en dollar américain (USD).\n- La gestion de budgets.\n- Un calendrier pour organiser les tâches de chaque jour.\n- Un espace Croissance avec des conseils financiers et des routines.\n- Un écran Performances : score global, jours actifs et régularité des habitudes.\n\n**Technologies :** Flutter pour l’application iOS, API Laravel.",
+        "en": "## What we built\n\n- Income and spending tracking by account and category, in Congolese francs (CDF) and US dollars (USD).\n- Budget management.\n- A calendar to organise each day’s tasks.\n- A Growth space with financial tips and routines.\n- A Performance screen: overall score, active days and habit consistency.\n\n**Stack:** Flutter for the iOS app, Laravel API."
+      }
+    },
+    {
+      "id": "culinapos",
+      "slug": "culinapos",
+      "media": [
+        {
+          "src": "/images/projects/culinapos/public-preview.jpg",
+          "alt": {
+            "fr": "Capture réelle de la présentation publique de CulinaPOS et de son aperçu de tableau de bord.",
+            "en": "Actual capture of CulinaPOS’s public presentation and dashboard preview."
+          },
+          "width": 1265,
+          "height": 712,
+          "kind": "screenshot",
+          "type": "cover"
+        }
+      ],
+      "links": [],
+      "featured": true,
+      "confidential": false,
+      "status": "published",
+      "stage": {
+        "fr": "Prête · avant lancement",
+        "en": "Ready · pre-launch"
+      },
+      "role": {
+        "fr": "Cofondateur d’Axum Industries, je développe CulinaPOS avec notre équipe : conception produit, choix techniques et fonctionnalités.",
+        "en": "As co-founder of Axum Industries, I build CulinaPOS with our team: product design, technical choices and features."
+      },
+      "title": {
+        "fr": "CulinaPOS",
+        "en": "CulinaPOS"
+      },
+      "shortDescription": {
+        "fr": "Logiciel de gestion de restaurant : menus, commandes, caisse et stocks.",
+        "en": "Restaurant management software: menus, orders, checkout and stock."
+      },
+      "context": {
+        "fr": "Dans un restaurant, les commandes, la caisse, les stocks et les clients sont souvent suivis dans des outils séparés.",
+        "en": "In a restaurant, orders, checkout, stock and customers are often tracked in separate tools."
+      },
+      "description": {
+        "fr": "## Ce que nous avons construit\n\n- La gestion des menus, des commandes, de la caisse, des stocks et des clients.\n- Le suivi de l’activité de l’établissement.\n- La mise à jour des commandes en temps réel.\n- Des notifications envoyées par WhaSend, notre propre API.\n\n## Statut\n\nL’application est prête ; sa mise en production est la prochaine étape.\n\n**Technologies :** Laravel, React, Inertia, TypeScript, Tailwind CSS, Laravel Reverb.",
+        "en": "## What we built\n\n- Menu, order, checkout, stock and customer management.\n- Activity tracking for the restaurant.\n- Real-time order updates.\n- Notifications sent through WhaSend, our own API.\n\n## Status\n\nThe application is ready; going into production is the next step.\n\n**Stack:** Laravel, React, Inertia, TypeScript, Tailwind CSS, Laravel Reverb."
+      }
+    },
+    {
+      "id": "forexanalytics",
+      "slug": "forexanalytics",
+      "media": [],
       "links": [],
       "featured": false,
-      "confidential": false
+      "confidential": false,
+      "status": "published",
+      "stage": {
+        "fr": "Projet Kadea Academy",
+        "en": "Kadea Academy project"
+      },
+      "role": {
+        "fr": "Projet individuel réalisé pendant ma formation Développeur IA à Kadea Academy.",
+        "en": "Individual project built during my AI Developer programme at Kadea Academy."
+      },
+      "title": {
+        "fr": "ForexAnalytics",
+        "en": "ForexAnalytics"
+      },
+      "shortDescription": {
+        "fr": "Pipeline ETL en Python et API Flask pour analyser les taux de change de l’euro.",
+        "en": "A Python ETL pipeline and Flask API to analyse euro exchange rates."
+      },
+      "context": {
+        "fr": "Projet fil rouge de Kadea Academy : transformer des données de change brutes et incomplètes en indicateurs fiables, consultables par API et sur un tableau de bord.",
+        "en": "Kadea Academy capstone exercise: turning raw, incomplete exchange data into reliable indicators, available through an API and a dashboard."
+      },
+      "description": {
+        "fr": "## Ce que j’ai construit\n\n- Un pipeline ETL indépendant : extraction d’ordres de change depuis Google Sheets et de taux historiques depuis l’API Frankfurter.\n- Le nettoyage avec Pandas : doublons, valeurs aberrantes, taux manquants imputés et anomalies journalisées.\n- L’export des données nettoyées en CSV et en JSON.\n- Une API REST Flask : derniers taux, historique par devise et par période, ordres audités.\n- Un tableau de bord Jinja2 et Chart.js sur la volatilité de l’USD, du GBP, du JPY et du CHF face à l’euro.\n- Des tests automatisés pour le pipeline et l’API.\n\n**Technologies :** Python, Pandas, Requests, Flask, Jinja2, Chart.js.",
+        "en": "## What I built\n\n- A standalone ETL pipeline: exchange orders extracted from Google Sheets and historical rates from the Frankfurter API.\n- Cleaning with Pandas: duplicates, outliers, imputed missing rates and logged anomalies.\n- Clean data exported as CSV and JSON.\n- A Flask REST API: latest rates, history by currency and period, audited orders.\n- A Jinja2 and Chart.js dashboard on USD, GBP, JPY and CHF volatility against the euro.\n- Automated tests for the pipeline and the API.\n\n**Stack:** Python, Pandas, Requests, Flask, Jinja2, Chart.js."
+      }
+    },
+    {
+      "id": "scraper-ethique",
+      "slug": "scraper-ethique",
+      "media": [],
+      "links": [],
+      "featured": false,
+      "confidential": false,
+      "status": "published",
+      "stage": {
+        "fr": "Exercice Kadea Academy",
+        "en": "Kadea Academy exercise"
+      },
+      "role": {
+        "fr": "Projet individuel réalisé pendant ma formation Développeur IA à Kadea Academy.",
+        "en": "Individual project built during my AI Developer programme at Kadea Academy."
+      },
+      "title": {
+        "fr": "Scraper éthique",
+        "en": "Ethical web scraper"
+      },
+      "shortDescription": {
+        "fr": "Robot de collecte en Python : 200 livres extraits et comparés par prix et par note.",
+        "en": "A Python collection robot: 200 books extracted and compared by price and rating."
+      },
+      "context": {
+        "fr": "Exercice de Kadea Academy : collecter des données publiques en respectant les règles du site visé, puis les rendre exploitables.",
+        "en": "Kadea Academy exercise: collecting public data while respecting the target site’s rules, then making it usable."
+      },
+      "description": {
+        "fr": "## Ce que j’ai construit\n\n- La lecture du robots.txt avant toute requête, avec arrêt de la collecte en cas de doute.\n- Un User-Agent explicite, une pause aléatoire entre les pages et un nombre de pages limité.\n- L’extraction avec BeautifulSoup sur dix pages d’un site d’entraînement : titre, prix, disponibilité et note.\n- Un export CSV et un rapport comparatif : prix moyen, extrêmes et meilleur rapport qualité-prix.\n\n**Technologies :** Python, Requests, BeautifulSoup.",
+        "en": "## What I built\n\n- A robots.txt check before any request, stopping the collection when in doubt.\n- An explicit User-Agent, a random pause between pages and a capped page count.\n- Extraction with BeautifulSoup across ten pages of a practice site: title, price, availability and rating.\n- A CSV export and a comparison report: average price, extremes and best value.\n\n**Stack:** Python, Requests, BeautifulSoup."
+      }
     },
     {
       "id": "axum",
       "slug": "axum",
-      "title": {
-        "fr": "Axum Industries",
-        "en": "Axum Industries"
-      },
-      "shortDescription": {
-        "fr": "La présence numérique d’une initiative technologique ancrée à Kinshasa.",
-        "en": "The digital presence of a technology initiative rooted in Kinshasa."
-      },
-      "description": {
-        "fr": "Une présence web publique qui donne à découvrir Axum Industries et ses activités.",
-        "en": "A public web presence introducing Axum Industries and its activities."
-      },
-      "role": {
-        "fr": "Cofondateur, ingénieur logiciel et responsable technique.",
-        "en": "Co-founder, Software Engineer and Technical Lead."
-      },
-      "context": {
-        "fr": "Présenter les solutions, les projets et la démarche de l’entreprise.",
-        "en": "Present the company’s solutions, projects and approach."
-      },
       "media": [
         {
           "src": "/images/projects/axum/public-preview.jpg",
@@ -463,7 +563,178 @@
         }
       ],
       "featured": false,
-      "confidential": false
+      "confidential": false,
+      "status": "published",
+      "stage": {
+        "fr": "En ligne",
+        "en": "Live"
+      },
+      "role": {
+        "fr": "Cofondateur d’Axum Industries.",
+        "en": "Co-founder of Axum Industries."
+      },
+      "title": {
+        "fr": "Axum Industries",
+        "en": "Axum Industries"
+      },
+      "shortDescription": {
+        "fr": "Site officiel de l’entreprise technologique que j’ai cofondée.",
+        "en": "The official website of the technology company I co-founded."
+      },
+      "context": {
+        "fr": "Présenter les produits, les services et la démarche d’Axum Industries.",
+        "en": "Presenting Axum Industries’ products, services and approach."
+      },
+      "description": {
+        "fr": "Le site public présente l’entreprise, ses solutions et ses produits, dont WhaSend, MaliyaFlow et CulinaPOS.",
+        "en": "The public website presents the company, its solutions and its products, including WhaSend, MaliyaFlow and CulinaPOS."
+      }
+    },
+    {
+      "id": "libiki-lya-kongo",
+      "slug": "libiki-lya-kongo",
+      "media": [
+        {
+          "src": "/images/projects/libiki-lya-kongo/public-preview.jpg",
+          "alt": {
+            "fr": "Site web de Libiki Lya Kongo",
+            "en": "Screenshot of the Libiki Lya Kongo public website"
+          },
+          "kind": "screenshot",
+          "width": 1265,
+          "height": 712,
+          "type": "cover"
+        }
+      ],
+      "links": [
+        {
+          "type": "official",
+          "url": "https://libikilyakongo.org/"
+        }
+      ],
+      "featured": false,
+      "confidential": false,
+      "status": "published",
+      "stage": null,
+      "role": null,
+      "title": {
+        "fr": "Libiki Lya Kongo",
+        "en": "Libiki Lya Kongo"
+      },
+      "shortDescription": {
+        "fr": "Site institutionnel d’une association engagée dans le développement socio-éducatif en RDC.",
+        "en": "Institutional website of an association working on social and educational development in the DRC."
+      },
+      "context": {
+        "fr": "Donner une présence en ligne claire à Libiki Lya Kongo ASBL, ses actions et ses moyens de contact.",
+        "en": "Giving Libiki Lya Kongo ASBL a clear online presence for its work and contact details."
+      },
+      "description": {
+        "fr": "Conception et développement du site institutionnel de Libiki Lya Kongo ASBL, une association française engagée dans le développement socio-éducatif des communautés vulnérables en République démocratique du Congo.",
+        "en": "Design and development of the institutional website of Libiki Lya Kongo ASBL, a French association working on the social and educational development of vulnerable communities in the Democratic Republic of the Congo."
+      }
+    },
+    {
+      "id": "agriculture-pour-tous",
+      "slug": "agriculture-pour-tous",
+      "media": [
+        {
+          "src": "/images/projects/agriculture/public-preview.jpg",
+          "alt": {
+            "fr": "Site web de Agriculture Pour Tous",
+            "en": "Screenshot of the Agriculture Pour Tous public website"
+          },
+          "kind": "screenshot",
+          "width": 1270,
+          "height": 714,
+          "type": "cover"
+        }
+      ],
+      "links": [
+        {
+          "type": "official",
+          "url": "https://agriculturepourtous.com/"
+        }
+      ],
+      "featured": false,
+      "confidential": false,
+      "status": "published",
+      "stage": {
+        "fr": "En ligne",
+        "en": "Live"
+      },
+      "role": null,
+      "title": {
+        "fr": "Agriculture Pour Tous",
+        "en": "Agriculture Pour Tous"
+      },
+      "shortDescription": {
+        "fr": "Site institutionnel d’une organisation congolaise de formation agricole, réalisé avec Esikanayo.",
+        "en": "Institutional website of a Congolese agricultural training organisation, built with Esikanayo."
+      },
+      "context": {
+        "fr": "Présenter Agriculture Pour Tous (APT), ses formations et son action pour le développement rural.",
+        "en": "Presenting Agriculture Pour Tous (APT), its training and its rural development work."
+      },
+      "description": {
+        "fr": "Site institutionnel d’Agriculture Pour Tous (APT), une organisation congolaise engagée dans la formation agricole, le renforcement des capacités et le développement rural en République démocratique du Congo. Développé et déployé avec Esikanayo.",
+        "en": "Institutional website of Agriculture Pour Tous (APT), a Congolese organisation working on agricultural training, capacity building and rural development in the Democratic Republic of the Congo. Built and deployed with Esikanayo."
+      }
+    },
+    {
+      "id": "the-agency-drc",
+      "slug": "the-agency-drc",
+      "media": [
+        {
+          "src": "/images/projects/the-agency-drc/home-desktop.jpg",
+          "alt": {
+            "fr": "Capture réelle de l’accueil public de The Agency DRC et de son interface de recherche immobilière.",
+            "en": "Actual capture of The Agency DRC’s public home page and property search interface."
+          },
+          "width": 1200,
+          "height": 600,
+          "kind": "screenshot",
+          "type": "cover"
+        },
+        {
+          "src": "/images/projects/the-agency-drc/properties-desktop.jpg",
+          "alt": {
+            "fr": "Capture réelle de la page publique des propriétés de The Agency DRC, avec recherche et filtres.",
+            "en": "Actual capture of The Agency DRC’s public properties page, showing search and filters."
+          },
+          "width": 1200,
+          "height": 700,
+          "kind": "screenshot",
+          "type": "desktop"
+        }
+      ],
+      "links": [
+        {
+          "type": "official",
+          "url": "https://theagency.axumindustries.com/"
+        }
+      ],
+      "featured": false,
+      "confidential": false,
+      "status": "published",
+      "stage": null,
+      "role": null,
+      "title": {
+        "fr": "The Agency DRC",
+        "en": "The Agency DRC"
+      },
+      "shortDescription": {
+        "fr": "Plateforme immobilière : recherche de biens à vendre ou à louer à Kinshasa.",
+        "en": "Real estate platform: search for properties to buy or rent in Kinshasa."
+      },
+      "context": {
+        "fr": "Présenter l’offre immobilière de The Agency DRC et permettre de consulter les biens depuis son site public.",
+        "en": "Presenting The Agency DRC’s real estate offer and letting visitors browse properties on its public website."
+      },
+      "description": {
+        "fr": "Le site public présente une interface de recherche immobilière, des filtres de commune et de prix, ainsi qu’une page dédiée aux propriétés.\n\n## Le parcours public\n\nL’accueil propose les choix Vente et Location ainsi qu’une recherche par quartier, commune et intervalle de prix. La page Propriétés expose une recherche, des filtres et les modes grille et liste.",
+        "en": "The public website presents a property search interface, municipality and price filters, and a dedicated properties page.\n\n## The public journey\n\nThe home page offers Sale and Rent choices, together with neighborhood, municipality and price-range search. The Properties page exposes search, filters and grid/list controls."
+      }
     },
     {
       "id": "institutionnel",
@@ -486,50 +757,10 @@
       },
       "media": [],
       "links": [],
-      "featured": true,
-      "confidential": true
-    },
-    {
-      "id": "libiki-lya-kongo",
-      "slug": "libiki-lya-kongo",
-      "title": {
-        "fr": "Libiki Lya Kongo",
-        "en": "Libiki Lya Kongo"
-      },
-      "shortDescription": {
-        "fr": "Une plateforme web associative réalisée dans l’écosystème Axum Industries.",
-        "en": "An association website created within the Axum Industries ecosystem."
-      },
-      "description": {
-        "fr": "Une plateforme web associative réalisée dans l’écosystème Axum Industries.",
-        "en": "An association website created within the Axum Industries ecosystem."
-      },
-      "context": {
-        "fr": "Une présence numérique pour rendre une organisation, ses activités et ses services accessibles.",
-        "en": "A digital presence that makes an organisation, its activities and services accessible."
-      },
-      "media": [
-        {
-          "src": "/images/projects/libiki-lya-kongo/public-preview.jpg",
-          "alt": {
-            "fr": "Site web de Libiki Lya Kongo",
-            "en": "Screenshot of the Libiki Lya Kongo public website"
-          },
-          "kind": "screenshot",
-          "width": 1265,
-          "height": 712,
-          "type": "cover"
-        }
-      ],
-      "links": [
-        {
-          "type": "official",
-          "url": "https://libikilyakongo.org/",
-          "enabled": true
-        }
-      ],
       "featured": false,
-      "confidential": false
+      "confidential": true,
+      "status": "archived",
+      "stage": null
     },
     {
       "id": "esikanayo",
@@ -571,102 +802,9 @@
         }
       ],
       "featured": false,
-      "confidential": false
-    },
-    {
-      "id": "agriculture-pour-tous",
-      "slug": "agriculture-pour-tous",
-      "title": {
-        "fr": "Agriculture Pour Tous",
-        "en": "Agriculture Pour Tous"
-      },
-      "shortDescription": {
-        "fr": "Une réalisation web associée à l’écosystème Esikanayo.",
-        "en": "A web project associated with the Esikanayo ecosystem."
-      },
-      "description": {
-        "fr": "Une réalisation web associée à l’écosystème Esikanayo.",
-        "en": "A web project associated with the Esikanayo ecosystem."
-      },
-      "context": {
-        "fr": "Une présence numérique pour rendre une organisation, ses activités et ses services accessibles.",
-        "en": "A digital presence that makes an organisation, its activities and services accessible."
-      },
-      "media": [
-        {
-          "src": "/images/projects/agriculture/public-preview.jpg",
-          "alt": {
-            "fr": "Site web de Agriculture Pour Tous",
-            "en": "Screenshot of the Agriculture Pour Tous public website"
-          },
-          "kind": "screenshot",
-          "width": 1270,
-          "height": 714,
-          "type": "cover"
-        }
-      ],
-      "links": [
-        {
-          "type": "official",
-          "url": "https://agriculturepourtous.com/",
-          "enabled": false
-        }
-      ],
-      "featured": false,
-      "confidential": false
-    },
-    {
-      "id": "the-agency-drc",
-      "slug": "the-agency-drc",
-      "title": {
-        "fr": "THE AGENCY DRC",
-        "en": "THE AGENCY DRC"
-      },
-      "shortDescription": {
-        "fr": "Une plateforme immobilière associée à Axum Industries, avec recherche de biens à vendre ou à louer.",
-        "en": "A real estate platform associated with Axum Industries, with property search for sales and rentals."
-      },
-      "description": {
-        "fr": "Le site public présente une interface de recherche immobilière, des filtres de commune et de prix, ainsi qu’une page dédiée aux propriétés.\n\n## Le parcours public\n\nL’accueil propose les choix Vente et Location ainsi qu’une recherche par quartier, commune et intervalle de prix. La page Propriétés expose une recherche, des filtres et les modes grille et liste.",
-        "en": "The public website presents a property search interface, municipality and price filters, and a dedicated properties page.\n\n## The public journey\n\nThe home page offers Sale and Rent choices, together with neighborhood, municipality and price-range search. The Properties page exposes search, filters and grid/list controls."
-      },
-      "context": {
-        "fr": "The Agency DRC présente son offre immobilière et permet de consulter les biens depuis son site public.",
-        "en": "The Agency DRC presents its real estate offering and lets visitors browse properties on its public website."
-      },
-      "media": [
-        {
-          "src": "/images/projects/the-agency-drc/home-desktop.jpg",
-          "alt": {
-            "fr": "Capture réelle de l’accueil public de The Agency DRC et de son interface de recherche immobilière.",
-            "en": "Actual capture of The Agency DRC’s public home page and property search interface."
-          },
-          "width": 1200,
-          "height": 600,
-          "kind": "screenshot",
-          "type": "cover"
-        },
-        {
-          "src": "/images/projects/the-agency-drc/properties-desktop.jpg",
-          "alt": {
-            "fr": "Capture réelle de la page publique des propriétés de The Agency DRC, avec recherche et filtres.",
-            "en": "Actual capture of The Agency DRC’s public properties page, showing search and filters."
-          },
-          "width": 1200,
-          "height": 700,
-          "kind": "screenshot",
-          "type": "desktop"
-        }
-      ],
-      "links": [
-        {
-          "type": "official",
-          "url": "https://theagency.axumindustries.com/",
-          "enabled": true
-        }
-      ],
-      "featured": false,
-      "confidential": false
+      "confidential": false,
+      "status": "archived",
+      "stage": null
     }
   ]
 }

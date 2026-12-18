@@ -12,6 +12,7 @@ export default defineConfig([
         "bootstrap/ssr/**",
         "public/build/**",
         ".local/**",
+        "storage/**",
     ]),
     {
         files: ["scripts/check-browser.mjs", "scripts/check-ux.mjs"],

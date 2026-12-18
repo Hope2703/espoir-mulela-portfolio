@@ -196,7 +196,7 @@ class CorrectionsTest extends TestCase
         $project = Project::where('content_key', 'the-agency-drc')->firstOrFail();
         $this->assertSame('published', $project->status);
         $this->assertSame(2, $project->media()->count());
-        $this->get('/projets/the-agency-drc')->assertInertia(fn (Assert $p) => $p->where('project.title.fr', 'THE AGENCY DRC')->where('meta.switchUrl', '/en/projects/the-agency-drc'));
+        $this->get('/projets/the-agency-drc')->assertInertia(fn (Assert $p) => $p->where('project.title.fr', 'The Agency DRC')->where('meta.switchUrl', '/en/projects/the-agency-drc'));
         $this->get('/en/projects/the-agency-drc')->assertInertia(fn (Assert $p) => $p->where('locale', 'en')->where('meta.switchUrl', '/projets/the-agency-drc'));
         $this->actingAs($this->administrator())->get('/admin/projects/'.$project->id.'/edit')->assertOk();
         $this->seed(PortfolioContentSeeder::class);

@@ -68,6 +68,34 @@ export default function Page({ settings }: { settings: Data }) {
                         );
                     })}
                 </EditorSection>
+                <EditorSection title={a("En ce moment")}>
+                    <p className="admin-help">
+                        {a(
+                            "Trois lignes courtes affichées sur l’accueil. Une ligne vide est masquée.",
+                        )}
+                    </p>
+                    {["now_building", "now_learning", "now_open"].map((k) => (
+                        <Field
+                            key={k}
+                            name={k + "." + locale}
+                            area
+                            value={
+                                (form.data[k] as Localized | undefined)?.[
+                                    locale
+                                ] ?? ""
+                            }
+                            onChange={(v) =>
+                                form.setData(k, {
+                                    ...((form.data[k] as Localized) ?? {
+                                        fr: "",
+                                        en: "",
+                                    }),
+                                    [locale]: v,
+                                })
+                            }
+                        />
+                    ))}
+                </EditorSection>
                 <div className="admin-form-actions">
                     <Button type="submit" disabled={form.processing}>
                         {a("Enregistrer ↗")}

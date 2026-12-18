@@ -33,6 +33,9 @@ export function CaseStudy({
                 </Link>
                 <p className="eyebrow">{fr ? "Projet" : "Project"}</p>
                 <h1>{p.title[locale]}</h1>
+                {p.stage?.[locale] && (
+                    <span className="stage-badge">{p.stage[locale]}</span>
+                )}
                 <p className="lead">{p.shortDescription[locale]}</p>
                 {links.length > 0 && (
                     <div className="actions case-actions">
@@ -71,10 +74,16 @@ export function CaseStudy({
                     <p className="eyebrow">
                         {t("features_projects_case-study_02")}
                     </p>
-                    {p.role && (
+                    {p.role?.[locale] && (
                         <div>
                             <h2>{t("features_projects_case-study_03")}</h2>
                             <p>{p.role[locale]}</p>
+                        </div>
+                    )}
+                    {p.stage?.[locale] && (
+                        <div>
+                            <h2>{t("features_projects_case-study_04")}</h2>
+                            <p>{p.stage[locale]}</p>
                         </div>
                     )}
                 </aside>
@@ -87,7 +96,9 @@ export function CaseStudy({
                         <p>{p.context[locale]}</p>
                         <div
                             className="prose"
-                            dangerouslySetInnerHTML={{ __html: p.html[locale] }}
+                            dangerouslySetInnerHTML={{
+                                __html: p.html?.[locale] ?? "",
+                            }}
                         />
                     </Reveal>
                     {p.id !== "maliyaflow" &&

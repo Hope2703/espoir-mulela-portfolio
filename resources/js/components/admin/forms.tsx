@@ -32,7 +32,7 @@ export const labels: Record<string, string> = {
     summary: "Résumé",
     event_date: "Date de l’activité",
     visible: "Visible",
-    context: "Contexte",
+    context: "Le besoin",
     body: "Contenu Markdown",
     seo_title: "Titre SEO",
     seo_description: "Description SEO",
@@ -53,6 +53,10 @@ export const labels: Record<string, string> = {
     introduction: "Présentation",
     email: "Email",
     whatsapp: "Numéro WhatsApp",
+    stage: "Statut affiché",
+    now_building: "Je construis",
+    now_learning: "J’apprends",
+    now_open: "Je suis ouvert à",
 };
 export function Field({
     name,

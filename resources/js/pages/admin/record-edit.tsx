@@ -50,6 +50,16 @@ export default function Page({
                           : "");
     const form = useForm<Data>(initial);
     const errors = form.errors as Record<string, string>;
+    const missing = Object.fromEntries(
+        (["fr", "en"] as const).map((l) => [
+            l,
+            Object.entries(fields).filter(
+                ([k, t]) =>
+                    t === "translated" &&
+                    !(form.data[k] as Localized)[l]?.trim(),
+            ).length,
+        ]),
+    ) as Record<"fr" | "en", number>;
     return (
         <>
             <h1>
@@ -63,7 +73,7 @@ export default function Page({
                 }}
             >
                 <Errors errors={errors} />
-                <Tabs value={locale} onChange={setLocale} />
+                <Tabs value={locale} onChange={setLocale} missing={missing} />
                 <EditorSection title="Informations">
                     {Object.entries(fields).map(([key, type]) =>
                         type === "boolean" ? (

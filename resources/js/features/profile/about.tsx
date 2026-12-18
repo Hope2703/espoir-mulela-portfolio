@@ -1,15 +1,12 @@
 import { useTranslations } from "@/lib/translations";
 import { usePortfolio } from "@/lib/portfolio";
 import { Reveal } from "@/components/motion/reveal";
-import Link from "@/components/ui/link";
-import { ArrowUpRight } from "lucide-react";
 import { Portrait } from "@/components/media/portrait";
 import {
     ContactBand,
     PageHeading,
     SectionHeading,
 } from "@/components/ui/common";
-import { href } from "@/lib/routes";
 import type { Locale } from "@/types/content";
 
 const languages = [
@@ -180,16 +177,6 @@ export function About({ locale }: { locale: Locale }) {
                         </article>
                     ))}
                 </div>
-            </section>
-            <section className="wrap philosophy">
-                <span className="eyebrow">
-                    {t("features_profile_about_13")}
-                </span>
-                <h2>{t("features_profile_about_14")}</h2>
-                <Link className="text-link" href={href(locale, "projects")}>
-                    {t("features_profile_about_15")}
-                    <ArrowUpRight size={18} />
-                </Link>
             </section>
             <ContactBand locale={locale} />
         </>

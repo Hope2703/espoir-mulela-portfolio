@@ -24,12 +24,15 @@ const paths = [
     "/en/publications",
     "/contact",
     "/en/contact",
-    ...projects.flatMap(({ slug }) => [
-        `/projets/${slug}`,
-        `/en/projects/${slug}`,
-    ]),
+    ...projects
+        .filter(({ status = "published" }) => status === "published")
+        .flatMap(({ slug }) => [`/projets/${slug}`, `/en/projects/${slug}`]),
     ...activityDetails,
 ];
+// Archived seed projects (including the confidential one) must stay out of the public site.
+const archived = projects
+    .filter(({ status = "published" }) => status !== "published")
+    .flatMap(({ slug }) => [`/projets/${slug}`, `/en/projects/${slug}`]);
 const forbidden =
     /PRIVATE-QA-|private-qa\.example\.test|fomin|redevance|mining royalt/i;
 const browser = await chromium.launch({
@@ -71,15 +74,6 @@ try {
             forbidden,
             path + " Inertia JSON",
         );
-        if (path.endsWith("projet-institutionnel")) {
-            assert.deepEqual(payload.props.project.media, []);
-            assert.deepEqual(payload.props.project.links, []);
-            assert.equal(payload.props.project.role, null);
-            assert.equal(
-                payload.props.meta.jsonLd["@graph"][2].itemListElement[2].name,
-                payload.props.project.title[payload.props.locale],
-            );
-        }
         results.push({
             path,
             ssr: true,
@@ -90,8 +84,17 @@ try {
     for (const path of ["/sitemap.xml", "/robots.txt"]) {
         const response = await context.request.get(base + path);
         assert.equal(response.status(), 200, path);
-        assert.doesNotMatch(await response.text(), forbidden, path);
+        const text = await response.text();
+        assert.doesNotMatch(text, forbidden, path);
+        for (const hidden of archived)
+            assert.ok(!text.includes(hidden + "<"), path + " lists " + hidden);
     }
+    for (const path of archived)
+        assert.equal(
+            (await context.request.get(base + path)).status(),
+            404,
+            path,
+        );
     for (const path of [
         "/storage/uploads/project/private-qa.txt",
         "/storage/images/projects/fomin/fomin-dashboard.png",
@@ -118,8 +121,8 @@ try {
         for (const width of [390, 1440]) {
             await page.setViewportSize({ width, height: 900 });
             for (const path of [
-                "/projets/projet-institutionnel",
-                "/en/projects/projet-institutionnel",
+                "/projets/whasend",
+                "/en/projects/whasend",
                 "/a-propos",
                 "/en/about",
                 ...activityDetails,
@@ -136,26 +139,19 @@ try {
                         ),
                     path + " overflow",
                 );
-                if (path.includes("projet-institutionnel"))
-                    assert.equal(
-                        await page.locator(".case-media img").count(),
-                        0,
-                    );
                 // Reveal the existing scroll animations before full-page visual QA.
                 const height = await page
                     .locator("body")
                     .evaluate((element) => element.scrollHeight);
                 for (let top = 0; top < height; top += 600) {
-                    await page
-                        .locator("html")
-                        .evaluate(
-                            (element, y) =>
-                                element.scrollTo({
-                                    top: y,
-                                    behavior: "instant",
-                                }),
-                            top,
-                        );
+                    await page.locator("html").evaluate(
+                        (element, y) =>
+                            element.scrollTo({
+                                top: y,
+                                behavior: "instant",
+                            }),
+                        top,
+                    );
                     await page.waitForTimeout(80);
                 }
                 await page

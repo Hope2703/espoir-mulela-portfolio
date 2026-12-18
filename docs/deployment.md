@@ -89,7 +89,7 @@ php artisan portfolio:protect-taprinella --force
 php artisan portfolio:refresh-editorial --force
 ```
 
-La première correction exige une seule expérience Taprinella correspondante et modifie uniquement son indicateur de confidentialité et ses responsabilités publiques FR/EN. La seconde actualise les entrées éditoriales visées et préserve l’activité française déjà à jour. Le seeder reste réservé à l’amorçage. Après exécution, contrôler les deux langues et vérifier les anciennes URL de média. Sauvegarder les nouveaux champs avant un éventuel rollback de la migration.
+La première correction exige une seule expérience Taprinella correspondante et modifie uniquement son indicateur de confidentialité et ses responsabilités publiques FR/EN. La seconde applique `portfolio.json`, exactement comme `php artisan db:seed --force` : elle met à jour les fiches du seed et laisse intacts les contenus créés dans l’admin. Après exécution, contrôler les deux langues et vérifier les anciennes URL de média. Sauvegarder les nouveaux champs avant un éventuel rollback de la migration.
 
 Les emplacements Nginx `/storage/` et `/images/projects/` doivent passer par `/index.php`, comme dans deploy/nginx.conf, même si le fichier existe. Le .htaccess Apache et server.php pour artisan serve font de même. Le middleware prépare les réponses de fichiers selon la requête pour fournir le MIME et gérer GET et HEAD. Confirmer après déploiement que les anciennes URL retournent 404 et que les images ordinaires ont un `Content-Type` image. Vérifier séparément les copies et révisions accessibles dans les dépôts distants ainsi que les éventuels caches.
 
