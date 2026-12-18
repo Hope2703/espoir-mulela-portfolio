@@ -6,6 +6,7 @@ use App\Models\Activity;
 use App\Models\Project;
 use App\Models\Publication;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class ContentRequest extends FormRequest
@@ -17,6 +18,15 @@ class ContentRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        // An empty address is derived from the title, so editors rarely need to type one.
+        $slug = (array) $this->input('slug');
+        foreach (['fr', 'en'] as $locale) {
+            if (blank($slug[$locale] ?? null) && filled($this->input('title.'.$locale))) {
+                $slug[$locale] = Str::limit(Str::slug((string) $this->input('title.'.$locale)), 180, '');
+            }
+        }
+        $this->merge(['slug' => $slug]);
+
         if ($this->route()->defaults['content_type'] !== 'projects') {
             return;
         }
@@ -45,6 +55,7 @@ class ContentRequest extends FormRequest
         }
         if ($type === 'projects') {
             $translated['context'] = [false, 10000];
+            $translated['stage'] = [false, 60];
             $rules['featured'] = 'required|boolean';
             $rules['confidential'] = 'required|boolean';
         }

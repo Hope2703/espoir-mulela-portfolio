@@ -65,7 +65,7 @@ class PortfolioTest extends TestCase
         foreach (['/' => 'fr', '/en' => 'en', '/projets' => 'fr', '/en/projects' => 'en', '/a-propos' => 'fr', '/en/about' => 'en', '/activites' => 'fr', '/publications' => 'fr', '/contact' => 'fr'] as $url => $locale) {
             $this->get($url)->assertOk()->assertInertia(fn (Assert $p) => $p->where('locale', $locale)->where('portfolio.name', 'Espoir Mulela Mastolo'));
         }
-        $this->assertDatabaseCount('projects', 9);
+        $this->assertDatabaseCount('projects', 11);
         $this->assertDatabaseCount('activities', 1);
         $this->assertDatabaseCount('publications', 0);
     }
@@ -89,6 +89,9 @@ class PortfolioTest extends TestCase
     {
         $source = json_decode(file_get_contents(database_path('seeders/data/portfolio.json')), true);
         foreach ($source['projects'] as $original) {
+            if (($original['status'] ?? 'published') !== 'published') {
+                continue;
+            }
             $p = Project::where('content_key', $original['id'])->firstOrFail();
             $this->assertEquals($original['title'], $p->title);
             $this->assertEquals($original['description'], $p->description);
@@ -231,7 +234,7 @@ class PortfolioTest extends TestCase
     public function test_confidential_project_serializes_no_media_or_links_even_if_previously_audited(): void
     {
         $p = Project::where('confidential', true)->firstOrFail();
-        $p->update(['external_url' => 'https://private.example.test']);
+        $p->update(['external_url' => 'https://private.example.test', 'status' => 'published', 'published_at' => now()]);
         $p->media()->create(['path' => 'private-unapproved.png', 'alt' => ['fr' => 'Privé', 'en' => 'Private'], 'type' => 'desktop', 'width' => 200, 'height' => 200, 'sort_order' => 99]);
         $this->get('/projets/'.$p->slug['fr'])->assertInertia(fn (Assert $page) => $page->where('project.media', [])->where('project.links', []))->assertDontSee('private.example.test')->assertDontSee('private-unapproved.png');
         $this->actingAs($this->admin())->post('/admin/media', ['owner_type' => 'project', 'owner_id' => $p->id, 'type' => 'desktop', 'sort_order' => 0, 'alt' => ['fr' => 'Image', 'en' => 'Image'], 'file' => UploadedFile::fake()->image('test.jpg', 200, 200)])->assertSessionHasErrors('owner_id');
@@ -322,13 +325,19 @@ class PortfolioTest extends TestCase
         }
     }
 
-    public function test_seed_does_not_overwrite_admin_edits(): void
+    public function test_seed_updates_owned_content_but_keeps_slugs_media_and_admin_content(): void
     {
-        $p = Project::first();
-        $p->update(['title' => ['fr' => 'Modification conservée', 'en' => 'Saved edit']]);
+        $p = Project::where('content_key', 'whasend')->firstOrFail();
+        $p->update(['title' => ['fr' => 'Ancien titre', 'en' => 'Old title'], 'slug' => ['fr' => 'whasend-fr', 'en' => 'whasend-en']]);
+        $media = $p->media()->pluck('id')->all();
+        $publication = Publication::create(['title' => ['fr' => 'Note', 'en' => 'Note'], 'slug' => ['fr' => 'note-admin', 'en' => 'admin-note'], 'excerpt' => ['fr' => 'Résumé', 'en' => 'Summary'], 'body' => ['fr' => 'Texte', 'en' => 'Text'], 'status' => 'draft']);
         $this->seed(PortfolioContentSeeder::class);
-        $this->assertSame('Modification conservée', $p->fresh()->title['fr']);
-        $this->assertDatabaseCount('projects', 9);
+        $this->assertSame('WhaSend', $p->fresh()->title['fr']);
+        $this->assertSame(['fr' => 'whasend-fr', 'en' => 'whasend-en'], $p->fresh()->slug);
+        $this->assertSame($media, $p->media()->pluck('id')->all());
+        $this->assertTrue($publication->fresh()->exists);
+        $this->assertDatabaseCount('projects', 11);
+        $this->assertSame('archived', Project::where('content_key', Project::INSTITUTIONAL_KEY)->sole()->status);
     }
 
     public function test_journey_and_social_records_can_be_created_edited_and_deleted(): void

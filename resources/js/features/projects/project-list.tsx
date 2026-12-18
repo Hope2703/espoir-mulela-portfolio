@@ -14,6 +14,9 @@ export function ProjectList({
 }) {
     const t = useTranslations();
     const list = projects;
+    // Products get full cards; smaller work is listed compactly below.
+    const featured = list.filter((p) => p.featured),
+        others = list.filter((p) => !p.featured);
     return (
         <div className="wrap">
             <p className="sr-only" aria-live="polite">
@@ -27,15 +30,8 @@ export function ProjectList({
                       : "projects shown"}
             </p>
             <div className="project-index">
-                {list.map((p, i) => (
-                    <EntryPanel
-                        key={p.id}
-                        className={
-                            p.featured
-                                ? "index-project featured"
-                                : "index-project"
-                        }
-                    >
+                {featured.map((p, i) => (
+                    <EntryPanel key={p.id} className="index-project featured">
                         <Link
                             href={href(locale, "projects", p.slug)}
                             className="project-image-link"
@@ -51,8 +47,13 @@ export function ProjectList({
                         <div className="project-index-copy">
                             <span className="eyebrow">
                                 {String(i + 1).padStart(2, "0")} /{" "}
-                                {locale === "fr" ? "Projet" : "Project"}
+                                {locale === "fr" ? "Produit" : "Product"}
                             </span>
+                            {p.stage?.[locale] && (
+                                <span className="stage-badge">
+                                    {p.stage[locale]}
+                                </span>
+                            )}
                             <h2>
                                 <Link href={href(locale, "projects", p.slug)}>
                                     {p.title[locale]}
@@ -64,6 +65,36 @@ export function ProjectList({
                     </EntryPanel>
                 ))}
             </div>
+            {others.length > 0 && (
+                <section
+                    className="project-others"
+                    aria-labelledby="other-projects"
+                >
+                    <h2 id="other-projects" className="eyebrow">
+                        {t("projects_others_title")}
+                    </h2>
+                    <ul>
+                        {others.map((p) => (
+                            <li key={p.id}>
+                                <Link href={href(locale, "projects", p.slug)}>
+                                    <span className="project-others-title">
+                                        {p.title[locale]}
+                                        <ArrowUpRight size={18} />
+                                    </span>
+                                    {p.stage?.[locale] && (
+                                        <span className="stage-badge">
+                                            {p.stage[locale]}
+                                        </span>
+                                    )}
+                                    <span className="project-others-text">
+                                        {p.shortDescription[locale]}
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
             {!list.length && <p>{t("features_projects_project-list_03")}</p>}
         </div>
     );

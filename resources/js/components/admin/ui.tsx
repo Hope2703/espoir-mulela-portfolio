@@ -73,9 +73,12 @@ export function Badge({
 export function Tabs({
     value,
     onChange,
+    missing,
 }: {
     value: "fr" | "en";
     onChange: (locale: "fr" | "en") => void;
+    /** Required fields still empty per language, shown beside each tab. */
+    missing?: Record<"fr" | "en", number>;
 }) {
     const a = useAdminTranslation();
     return (
@@ -92,6 +95,19 @@ export function Tabs({
                     onClick={() => onChange(locale)}
                 >
                     {locale === "fr" ? "Français" : "English"}
+                    {missing && (
+                        <span
+                            className={
+                                missing[locale]
+                                    ? "tab-status"
+                                    : "tab-status done"
+                            }
+                        >
+                            {missing[locale]
+                                ? missing[locale] + " " + a("à remplir")
+                                : "✓"}
+                        </span>
+                    )}
                 </Button>
             ))}
         </div>

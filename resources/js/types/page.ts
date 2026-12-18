@@ -25,6 +25,9 @@ export type Portfolio = Profile & {
     whatsapp: string;
     seo_title: Localized;
     seo_description: Localized;
+    now_building?: Localized | null;
+    now_learning?: Localized | null;
+    now_open?: Localized | null;
 };
 export type Meta = {
     title: string;

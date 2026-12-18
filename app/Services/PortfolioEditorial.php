@@ -5,14 +5,30 @@ namespace App\Services;
 use App\Models\Activity;
 use App\Models\Certification;
 use App\Models\Education;
+use App\Models\Experience;
+use App\Models\Project;
+use App\Models\SiteSetting;
 use App\Models\SkillCategory;
+use App\Models\SocialLink;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use RuntimeException;
 
+/**
+ * Applies database/seeders/data/portfolio.json to the database.
+ *
+ * The file is the source of truth for the records it owns: projects (by content_key), journey entries
+ * (by organization), skill categories, the Kadea activity and the editorial site settings. Running it again
+ * updates those records in place. Content created from the admin (publications, other activities, messages,
+ * uploaded media) is never touched, and existing slugs, media, portrait and contact details are preserved.
+ */
 class PortfolioEditorial
 {
+    /** Settings rewritten on every run; the others are only created when missing. */
+    private const EDITORIAL_SETTINGS = ['name', 'location', 'introduction', 'professional_title', 'seo_title', 'seo_description', 'now_building', 'now_learning', 'now_open'];
+
     public function source(): array
     {
         return json_decode(file_get_contents(database_path('seeders/data/portfolio.json')), true, flags: JSON_THROW_ON_ERROR);
@@ -33,7 +49,85 @@ class PortfolioEditorial
         }, $data['activities']);
     }
 
-    public function syncActivities(array $activities, bool $refreshExisting = false): int
+    /** Returns the number of records created or changed. */
+    public function sync(): int
+    {
+        $data = $this->source();
+        $activities = $this->activityAttributes($data);
+
+        return DB::transaction(fn (): int => $this->syncProjects($data['projects'])
+            + $this->syncJourney($data)
+            + $this->syncActivities($activities)
+            + $this->syncSkills($data['skills'])
+            + $this->syncProfile($data), 3);
+    }
+
+    public function refresh(): int
+    {
+        return $this->sync();
+    }
+
+    private function syncProjects(array $projects): int
+    {
+        $changed = 0;
+        foreach ($projects as $order => $p) {
+            $links = collect($p['links'] ?? [])->filter(fn ($l) => ($l['enabled'] ?? true) && ! $p['confidential']);
+            $status = $p['status'] ?? 'published';
+            $fields = [
+                'title' => $p['title'], 'excerpt' => $p['shortDescription'], 'description' => $p['description'], 'role' => $p['role'] ?? null,
+                'context' => $p['context'], 'stage' => $p['stage'] ?? null, 'featured' => $p['featured'], 'confidential' => $p['confidential'],
+                'sort_order' => $order, 'status' => $status, 'external_url' => $links->firstWhere('type', 'official')['url'] ?? null,
+            ];
+            $project = Project::withTrashed()->where('content_key', $p['id'])->first();
+            if ($project?->trashed()) {
+                continue;
+            }
+            if ($project) {
+                if ($status === 'published' && ! $project->published_at) {
+                    $fields['published_at'] = now();
+                }
+                $changed += $this->saveChanged($project, $fields, replace: true);
+
+                continue;
+            }
+
+            $project = Project::create($fields + ['content_key' => $p['id'], 'slug' => ['fr' => $p['slug'], 'en' => $p['slug']],
+                'published_at' => $status === 'published' ? now() : null]);
+            $changed++;
+            foreach ($p['confidential'] ? [] : $p['media'] as $i => $m) {
+                $path = ltrim($m['src'], '/');
+                Storage::disk('public')->put($path, file_get_contents(public_path($path)));
+                $project->media()->create(['type' => $m['type'] ?? ($i === 0 ? 'cover' : ($p['id'] === 'maliyaflow' ? 'mobile' : 'desktop')), 'path' => $path,
+                    'alt' => $m['alt'], 'width' => $m['width'], 'height' => $m['height'], 'sort_order' => $i]);
+            }
+        }
+
+        return $changed;
+    }
+
+    private function syncJourney(array $data): int
+    {
+        $changed = 0;
+        foreach (['experiences' => Experience::class, 'education' => Education::class, 'certifications' => Certification::class] as $key => $model) {
+            foreach ($data[$key] as $i => $row) {
+                if ($key === 'certifications') {
+                    $row['description'] = $row['detail'];
+                    $row['title'] = ['fr' => $row['title'], 'en' => $row['title']];
+                    unset($row['detail']);
+                }
+                $matches = $model::where('organization', $row['organization'])->limit(2)->lockForUpdate()->get();
+                if ($matches->count() > 1) {
+                    throw new RuntimeException('Plusieurs entrées correspondent à '.$row['organization'].'.');
+                }
+                $record = $matches->first() ?? new $model(['organization' => $row['organization']]);
+                $changed += $this->saveChanged($record, $row + ['sort_order' => $i], replace: true);
+            }
+        }
+
+        return $changed;
+    }
+
+    private function syncActivities(array $activities): int
     {
         $changed = 0;
         foreach ($activities as $attributes) {
@@ -46,74 +140,76 @@ class PortfolioEditorial
             if (! $activity) {
                 Activity::create($attributes + ['published_at' => $attributes['status'] === 'published' ? now() : null]);
                 $changed++;
-            } elseif ($refreshExisting && ! $activity->trashed()) {
-                $publicFields = array_intersect_key($attributes, array_flip(['title', 'summary', 'description']));
-                $frenchDescription = $activity->description['fr'] ?? '';
-                if (filled($frenchDescription) && ! str_contains($frenchDescription, 'mon travail est principalement centré sur les fondamentaux')) {
-                    unset($publicFields['description']['fr']);
-                }
-                $changed += $this->saveChanged($activity, $publicFields);
+            } elseif (! $activity->trashed()) {
+                $changed += $this->saveChanged($activity, array_intersect_key($attributes, array_flip(['title', 'summary', 'description'])), replace: true);
             }
         }
 
         return $changed;
     }
 
-    public function refresh(): int
+    /** Categories and their tools follow the file exactly: entries missing from it are removed. */
+    private function syncSkills(array $skills): int
     {
-        $data = $this->source();
-        $activities = $this->activityAttributes($data);
-
-        return DB::transaction(function () use ($data, $activities): int {
-            $changed = $this->syncActivities($activities, refreshExisting: true);
-            foreach ($data['education'] as $course) {
-                if (! in_array($course['organization'], ['Kadea Academy', 'Université Protestante au Congo — UPC'], true)) {
-                    continue;
-                }
-                $matches = Education::where('organization', $course['organization'])->where('period', $course['period'])->limit(2)->lockForUpdate()->get();
-                if ($matches->count() > 1) {
-                    throw new RuntimeException('Plusieurs entrées correspondent au même établissement et à la même période.');
-                }
-                if ($record = $matches->first()) {
-                    $fields = ['title' => $course['title'], 'description' => $course['description']];
-                    if ($course['organization'] === 'Kadea Academy') {
-                        $fields['current'] = true;
-                    }
-                    $changed += $this->saveChanged($record, $fields);
-                }
+        $changed = 0;
+        $kept = [];
+        foreach ($skills as $i => $s) {
+            $category = SkillCategory::where('title->fr', $s['title']['fr'])->lockForUpdate()->first() ?? new SkillCategory;
+            $changed += $this->saveChanged($category, ['title' => $s['title'], 'description' => $s['description'], 'sort_order' => $i], replace: true);
+            $kept[] = $category->id;
+            $changed += $category->skills()->whereNotIn('name', $s['tools'])->delete();
+            foreach ($s['tools'] as $j => $tool) {
+                $skill = $category->skills()->firstOrNew(['name' => $tool]);
+                $changed += $this->saveChanged($skill, ['sort_order' => $j]);
             }
+        }
+        foreach (SkillCategory::whereNotIn('id', $kept)->get() as $obsolete) {
+            $obsolete->delete();
+            $changed++;
+        }
 
-            $duolingo = collect($data['certifications'])->firstWhere('title', 'Duolingo English Test');
-            $certification = Certification::where('organization', $duolingo['organization'])
-                ->where('title->fr', $duolingo['title'])->where('title->en', $duolingo['title'])->first();
-            if ($certification) {
-                $changed += $this->saveChanged($certification, ['description' => $duolingo['detail']]);
-            }
-
-            $skills = collect($data['skills'])->first(fn (array $category) => $category['title']['fr'] === 'IA & Data');
-            $category = SkillCategory::where('title->fr', $skills['title']['fr'])->where('title->en', $skills['title']['en'])->lockForUpdate()->first();
-            if ($category) {
-                $changed += $this->saveChanged($category, ['description' => $skills['description']]);
-                $order = (int) $category->skills()->max('sort_order');
-                foreach ($skills['tools'] as $tool) {
-                    $skill = $category->skills()->firstOrCreate(['name' => $tool], ['sort_order' => $order + 1]);
-                    if ($skill->wasRecentlyCreated) {
-                        $order++;
-                        $changed++;
-                    }
-                }
-            }
-
-            return $changed;
-        }, 3);
+        return $changed;
     }
 
-    private function saveChanged(Model $record, array $fields): int
+    private function syncProfile(array $data): int
+    {
+        foreach ($data['socialLinks'] as $i => $s) {
+            SocialLink::firstOrCreate(['platform' => $s['name']], ['url' => $s['href'], 'sort_order' => $i]);
+        }
+        SocialLink::firstOrCreate(['platform' => 'Instagram'], ['url' => '', 'enabled' => false, 'sort_order' => 3]);
+
+        $settings = $data['profile'];
+        unset($settings['socials']);
+        $settings['seo_description'] = $settings['introduction'];
+        $changed = 0;
+        foreach (self::EDITORIAL_SETTINGS as $key) {
+            if (array_key_exists($key, $settings)) {
+                $changed += $this->saveChanged(SiteSetting::firstOrNew(['key' => $key]), ['value' => $settings[$key]], replace: true);
+            }
+        }
+
+        if (! SiteSetting::where('key', 'portrait')->exists()) {
+            $portrait = $settings['portrait'];
+            $path = ltrim($portrait['src'], '/');
+            Storage::disk('public')->put($path, file_get_contents(public_path($path)));
+            SiteSetting::create(['key' => 'portrait', 'value' => ['src' => '/storage/'.$path] + $portrait]);
+            $changed++;
+        }
+        foreach (['email' => 'espoirmulela67@gmail.com', 'whatsapp' => '243853621283'] as $key => $value) {
+            $changed += SiteSetting::firstOrCreate(['key' => $key], ['value' => $value])->wasRecentlyCreated ? 1 : 0;
+        }
+
+        return $changed;
+    }
+
+    /** Translated arrays are merged unless $replace, so a partial value never erases the other language. */
+    private function saveChanged(Model $record, array $fields, bool $replace = false): int
     {
         foreach ($fields as $field => $value) {
-            $record->setAttribute($field, is_array($value) ? array_replace($record->getAttribute($field) ?? [], $value) : $value);
+            $current = $record->getAttribute($field);
+            $record->setAttribute($field, ! $replace && is_array($value) && is_array($current) ? array_replace($current, $value) : $value);
         }
-        if (! $record->isDirty()) {
+        if ($record->exists && ! $record->isDirty()) {
             return 0;
         }
 

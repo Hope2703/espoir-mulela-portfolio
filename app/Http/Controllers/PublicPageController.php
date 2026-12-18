@@ -23,10 +23,10 @@ class PublicPageController extends Controller
             $props += $data->journey();
         }
         if (in_array($key, ['home', 'publications'])) {
-            $props['publications'] = Publication::published()->latest('published_at')->get()->map(fn ($p) => $data->publication($p))->all();
+            $props['publications'] = Publication::published()->latest('published_at')->get()->map(fn ($p) => $data->publication($p, false))->all();
         }
         if (in_array($key, ['home', 'activities'])) {
-            $props['activities'] = Activity::published()->with('media')->latest('published_at')->get()->map(fn ($a) => $data->activity($a))->all();
+            $props['activities'] = Activity::published()->with('media')->latest('published_at')->get()->map(fn ($a) => $data->activity($a, false))->all();
         }
 
         return Inertia::render('public/'.$key, $props);

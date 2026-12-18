@@ -11,9 +11,12 @@ use Inertia\Inertia;
 
 class SettingController extends Controller
 {
+    /** Optional "En ce moment" lines shown on the home page; an empty line is hidden. */
+    private const NOW = ['now_building', 'now_learning', 'now_open'];
+
     public function edit()
     {
-        return Inertia::render('admin/settings', ['settings' => SiteSetting::whereIn('key', ['name', 'email', 'whatsapp', 'location', 'introduction', 'professional_title', 'seo_title', 'seo_description'])->pluck('value', 'key')]);
+        return Inertia::render('admin/settings', ['settings' => SiteSetting::whereIn('key', ['name', 'email', 'whatsapp', 'location', 'introduction', 'professional_title', 'seo_title', 'seo_description', ...self::NOW])->pluck('value', 'key')]);
     }
 
     public function update(Request $r)
@@ -25,10 +28,17 @@ class SettingController extends Controller
                 $rules[$field.'.'.$l] = 'required|string|max:3000';
             }
         }
+        foreach (self::NOW as $field) {
+            $rules[$field] = 'nullable|array:fr,en';
+            foreach (['fr', 'en'] as $l) {
+                $rules[$field.'.'.$l] = 'nullable|string|max:300';
+            }
+        }
         $valid = $r->validate($rules);
         DB::transaction(function () use ($valid) {
             foreach ($valid as $key => $value) {
-                SiteSetting::updateOrCreate(['key' => $key], ['value' => $value]);
+                // A cleared optional line is stored empty, which hides it on the home page.
+                SiteSetting::updateOrCreate(['key' => $key], ['value' => $value ?? ['fr' => null, 'en' => null]]);
             }SocialLink::updateOrCreate(['platform' => 'Email'], ['url' => 'mailto:'.$valid['email']]);
             SocialLink::updateOrCreate(['platform' => 'WhatsApp'], ['url' => 'https://wa.me/'.$valid['whatsapp']]);
         });

@@ -12,6 +12,15 @@ import { Button, Checkbox, Tabs, buttonClass } from "@/components/admin/ui";
 import { Select } from "@/components/ui/select";
 import Link from "@/components/ui/link";
 import type { Localized } from "@/types/content";
+
+const slugify = (value: string) =>
+    value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 180);
 export default function Page({
     contentType,
     item,
@@ -29,7 +38,7 @@ export default function Page({
         activity ? "summary" : "excerpt",
         activity || project ? "description" : "body",
         ...(project
-            ? ["context", "role"]
+            ? ["context", "role", "stage"]
             : activity
               ? ["role", "location"]
               : []),
@@ -53,6 +62,41 @@ export default function Page({
     if (project || activity) initial.external_url = item?.external_url ?? "";
     const form = useForm<Data>(initial);
     const translated = (k: string) => form.data[k] as Localized;
+    // A new title keeps the page address in sync until the slug is edited by hand.
+    const [slugEdited, setSlugEdited] = useState(Boolean(item));
+    const update = (k: string, v: string) => {
+        if (k === "slug") setSlugEdited(true);
+        form.setData((data: Data) => {
+            const next = {
+                ...data,
+                [k]: { ...(data[k] as Localized), [locale]: v },
+            };
+            if (k === "title" && !slugEdited)
+                next.slug = {
+                    ...(data.slug as Localized),
+                    [locale]: slugify(v),
+                };
+            return next;
+        });
+    };
+    const essentials = [
+        "title",
+        activity ? "summary" : "excerpt",
+        project || activity ? "description" : "body",
+    ];
+    const required = [
+        ...essentials.slice(0, 2),
+        ...(activity ? [] : [essentials[2]]),
+    ];
+    const missing = Object.fromEntries(
+        (["fr", "en"] as const).map((l) => [
+            l,
+            required.filter((k) => !translated(k)[l]?.trim()).length,
+        ]),
+    ) as Record<"fr" | "en", number>;
+    const advancedHasError = Object.keys(form.errors).some((k) =>
+        /^(slug|sort_order|published_at|seo_)/.test(k),
+    );
     const field = (k: string) => (
         <Field
             key={k}
@@ -68,7 +112,7 @@ export default function Page({
                 "role",
                 "seo_description",
             ].includes(k)}
-            onChange={(v) => form.setData(k, { ...translated(k), [locale]: v })}
+            onChange={(v) => update(k, v)}
         />
     );
     const save = () =>
@@ -96,14 +140,9 @@ export default function Page({
                 }}
             >
                 <Errors errors={form.errors as Record<string, string>} />
-                <Tabs value={locale} onChange={setLocale} />
-                <EditorSection title={a("Contenu")}>
-                    {[
-                        "title",
-                        "slug",
-                        activity ? "summary" : "excerpt",
-                        project || activity ? "description" : "body",
-                    ].map(field)}
+                <Tabs value={locale} onChange={setLocale} missing={missing} />
+                <EditorSection title={a("L’essentiel")}>
+                    {essentials.map(field)}
                     {(project || activity) && (
                         <details className="admin-details">
                             <summary>{a("Contexte et rôle")}</summary>
@@ -114,16 +153,18 @@ export default function Page({
                         </details>
                     )}
                 </EditorSection>
-                <EditorSection title={a("Informations")}>
-                    {(project || activity) && (
-                        <Field
-                            name="external_url"
-                            label={a("Site officiel public")}
-                            type="url"
-                            value={String(form.data.external_url)}
-                            onChange={(v) => form.setData("external_url", v)}
-                        />
-                    )}
+                <EditorSection title={a("Publication")}>
+                    <Select
+                        id="publication-status"
+                        label={a("Statut")}
+                        value={String(form.data.status)}
+                        options={[
+                            { value: "draft", label: a("Brouillon") },
+                            { value: "published", label: a("Publié") },
+                            { value: "archived", label: a("Archivé") },
+                        ]}
+                        onValueChange={(v) => form.setData("status", v)}
+                    />
                     {project && (
                         <>
                             <Checkbox
@@ -163,17 +204,40 @@ export default function Page({
                             />
                         </>
                     )}
-                    <Select
-                        id="publication-status"
-                        label={a("Statut")}
-                        value={String(form.data.status)}
-                        options={[
-                            { value: "draft", label: a("Brouillon") },
-                            { value: "published", label: a("Publié") },
-                            { value: "archived", label: a("Archivé") },
-                        ]}
-                        onValueChange={(v) => form.setData("status", v)}
-                    />
+                    {project && field("stage")}
+                    {project && (
+                        <p className="admin-help">
+                            {a(
+                                "Statut affiché en badge, par exemple « En service » ou « En ligne ». Laissez vide pour ne rien afficher.",
+                            )}
+                        </p>
+                    )}
+                    {(project || activity) && (
+                        <Field
+                            name="external_url"
+                            label={a("Site officiel public")}
+                            type="url"
+                            value={String(form.data.external_url)}
+                            onChange={(v) => form.setData("external_url", v)}
+                        />
+                    )}
+                    <p className="admin-help">
+                        {a(
+                            "Pour publier, renseignez les deux langues. L’adresse de la page est créée à partir du titre.",
+                        )}
+                    </p>
+                </EditorSection>
+                <details
+                    className="admin-panel admin-details"
+                    open={advancedHasError}
+                >
+                    <summary>{a("Options avancées")}</summary>
+                    {field("slug")}
+                    <p className="admin-help">
+                        {a(
+                            "Laissez vide pour la générer depuis le titre. Une modification casse les anciens liens partagés.",
+                        )}
+                    </p>
                     {!activity && (
                         <Field
                             name="sort_order"
@@ -196,13 +260,8 @@ export default function Page({
                             "Une date future masque le contenu jusqu’à cette date. Les deux traductions doivent être renseignées.",
                         )}
                     </p>
-                </EditorSection>
-                {!activity && (
-                    <details className="admin-panel admin-details">
-                        <summary>SEO</summary>
-                        {["seo_title", "seo_description"].map(field)}
-                    </details>
-                )}
+                    {!activity && ["seo_title", "seo_description"].map(field)}
+                </details>
                 <EditorSection title={a("Médias")}>
                     <p>
                         {a(

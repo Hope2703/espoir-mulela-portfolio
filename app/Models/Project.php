@@ -20,7 +20,7 @@ class Project extends Model
 
     protected function casts(): array
     {
-        return ['title' => 'array', 'slug' => 'array', 'excerpt' => 'array', 'description' => 'array', 'seo_title' => 'array', 'seo_description' => 'array', 'context' => 'array', 'role' => 'array', 'published_at' => 'datetime', 'featured' => 'boolean', 'confidential' => 'boolean'];
+        return ['title' => 'array', 'slug' => 'array', 'excerpt' => 'array', 'description' => 'array', 'seo_title' => 'array', 'seo_description' => 'array', 'context' => 'array', 'role' => 'array', 'stage' => 'array', 'published_at' => 'datetime', 'featured' => 'boolean', 'confidential' => 'boolean'];
     }
 
     public function isInstitutional(): bool

@@ -30,6 +30,10 @@ class ProtectPublicMedia
         $file = $root ? realpath($root.DIRECTORY_SEPARATOR.$relative) : false;
         abort_unless($root && $file && is_file($file) && str_starts_with($file, $root.DIRECTORY_SEPARATOR), 404);
 
-        return response()->file($file, ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff'])->prepare($request);
+        // Short shared cache: browsers revalidate within the hour, so a project made confidential stops being served quickly.
+        $response = response()->file($file, ['Cache-Control' => 'public, max-age=3600', 'X-Content-Type-Options' => 'nosniff']);
+        $response->isNotModified($request);
+
+        return $response->prepare($request);
     }
 }

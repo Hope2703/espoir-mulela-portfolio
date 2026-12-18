@@ -35,7 +35,7 @@ try {
                       "/activites",
                       "/publications",
                       "/projets/maliyaflow",
-                      "/projets/projet-institutionnel",
+                      "/projets/whasend",
                       "/projets/the-agency-drc",
                       "/login",
                       "/forgot-password",

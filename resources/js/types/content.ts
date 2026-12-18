@@ -58,7 +58,10 @@ export type Project = {
     links: ProjectLink[];
     featured: boolean;
     confidential: boolean;
-    html: Localized;
+    /** Short status badge, e.g. "En service". */
+    stage?: Localized | null;
+    /** Detail pages only. */
+    html?: Localized;
 };
 export type Publication = {
     title: string;
@@ -80,7 +83,8 @@ export type Activity = {
     description: Localized;
     role: Localized;
     body?: Localized;
-    html: Localized;
+    /** Detail pages only. */
+    html?: Localized;
     media?: { src: string; alt: Localized }[];
     externalUrl?: string;
     date: string | null;

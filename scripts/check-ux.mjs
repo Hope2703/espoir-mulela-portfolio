@@ -141,14 +141,16 @@ try {
                     .locator(".case-story > section > h2")
                     .first()
                     .textContent(),
-                locale === "fr" ? "Le contexte du projet." : "Project context.",
+                locale === "fr"
+                    ? "Le problème à résoudre."
+                    : "The problem to solve.",
             );
             const email = page.locator(".site-footer a[href^='mailto:']");
             assert.equal(
                 (await email.textContent()).trim(),
                 (await email.getAttribute("href")).slice(7),
             );
-            await page.goto(base + prefix + "projet-institutionnel");
+            await page.goto(base + prefix + "forexanalytics");
             assert.equal(await page.locator(".case-actions a").count(), 0);
         }
         // Short and tall phones, reduced motion, focus, disabled feedback and a long email.

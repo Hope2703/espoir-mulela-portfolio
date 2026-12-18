@@ -34,7 +34,7 @@ class ContentPrivacyTest extends TestCase
         foreach (['title', 'excerpt', 'description', 'context', 'role', 'seo_title', 'seo_description'] as $field) {
             $fields[$field] = ['fr' => 'PRIVATE-'.$field.'-FR', 'en' => 'PRIVATE-'.$field.'-EN'];
         }
-        $project->update($fields + ['content_key' => 'PRIVATE-CONTENT-KEY', 'confidential' => false, 'external_url' => 'https://private-project.example.test']);
+        $project->update($fields + ['content_key' => 'PRIVATE-CONTENT-KEY', 'confidential' => false, 'external_url' => 'https://private-project.example.test', 'status' => 'published', 'published_at' => now()]);
         $project->media()->create(['path' => 'PRIVATE-MEDIA.png', 'alt' => ['fr' => 'PRIVATE-ALT-FR', 'en' => 'PRIVATE-ALT-EN'], 'public_safe' => true, 'type' => 'cover', 'width' => 200, 'height' => 200, 'sort_order' => 0]);
         $before = $project->fresh()->getAttributes();
 
@@ -83,6 +83,8 @@ class ContentPrivacyTest extends TestCase
             'confidential' => false,
             'current' => true,
         ]);
+        // Make Taprinella the only current role so it is the experience shown in the home journey notes.
+        Experience::whereKeyNot($experience->id)->update(['current' => false]);
         $before = $experience->fresh()->getAttributes();
         $approved = Experience::approvedTaprinellaResponsibilities();
         foreach (['/' => 'fr', '/en' => 'en', '/a-propos' => 'fr', '/en/about' => 'en'] as $url => $locale) {

@@ -12,7 +12,7 @@ class RefreshPortfolioEditorial extends Command
 
     protected $signature = 'portfolio:refresh-editorial {--force : Exécuter sans confirmation en production}';
 
-    protected $description = 'Mettre à jour les contenus éditoriaux validés du parcours et de la formation Kadea Academy.';
+    protected $description = 'Appliquer database/seeders/data/portfolio.json aux contenus éditoriaux (identique au seed).';
 
     public function handle(PortfolioEditorial $editorial): int
     {

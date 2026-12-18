@@ -8,6 +8,34 @@ import { Portrait } from "@/components/media/portrait";
 import { ProjectMedia } from "@/components/media/project-media";
 import { Reveal } from "@/components/motion/reveal";
 import { Action, ContactBand, SectionHeading } from "@/components/ui/common";
+// "En ce moment": three short, admin-editable lines that keep the home page current.
+function NowSection({ locale }: { locale: Locale }) {
+    const t = useTranslations();
+    const { profile } = usePortfolio();
+    const lines = (
+        [
+            ["home_now_building", profile.now_building],
+            ["home_now_learning", profile.now_learning],
+            ["home_now_open", profile.now_open],
+        ] as const
+    ).filter(([, text]) => text?.[locale]?.trim());
+    if (!lines.length) return null;
+    return (
+        <section className="wrap now-section" aria-labelledby="now-title">
+            <h2 id="now-title" className="eyebrow">
+                {t("home_now_title")}
+            </h2>
+            <dl>
+                {lines.map(([label, text]) => (
+                    <Reveal key={label} sequence="timeline">
+                        <dt>{t(label)}</dt>
+                        <dd>{text?.[locale]}</dd>
+                    </Reveal>
+                ))}
+            </dl>
+        </section>
+    );
+}
 export function Home({ locale }: { locale: Locale }) {
     const t = useTranslations();
     const { profile, journeyNotes, projects, publications, activities } =
@@ -28,9 +56,9 @@ export function Home({ locale }: { locale: Locale }) {
                             <h1>
                                 <span className="hero-first-line">
                                     {profile.hero_title[locale].split("\n")[0]}
-                                </span>
+                                </span>{" "}
                                 <span>
-                                    {profile.hero_title[locale].split("\n")[1]}
+                                    {profile.hero_title[locale].split("\n")[1]}{" "}
                                     <br />
                                     {profile.hero_title[locale]
                                         .split("\n")
@@ -40,8 +68,7 @@ export function Home({ locale }: { locale: Locale }) {
                             </h1>
                         </div>
                         <p className="hero-fields">
-                            {t("features_profile_home_05")}
-                            <br />
+                            {t("features_profile_home_05")} <br />
                             {t("features_profile_home_06")}
                         </p>
                     </div>
@@ -74,6 +101,7 @@ export function Home({ locale }: { locale: Locale }) {
                     </span>
                 </div>
             </section>
+            <NowSection locale={locale} />
             <section className="section wrap">
                 <SectionHeading
                     number="01"
@@ -105,13 +133,11 @@ export function Home({ locale }: { locale: Locale }) {
                             </Link>
                             <div className="selected-caption">
                                 <div>
-                                    <span className="eyebrow">
-                                        {p.confidential
-                                            ? t("features_profile_home_17")
-                                            : p.id === "culinapos"
-                                              ? t("features_profile_home_18")
-                                              : "API / MESSAGING"}
-                                    </span>
+                                    {p.stage?.[locale] && (
+                                        <span className="stage-badge">
+                                            {p.stage[locale]}
+                                        </span>
+                                    )}
                                     <h3>
                                         <Link
                                             href={href(
@@ -147,38 +173,10 @@ export function Home({ locale }: { locale: Locale }) {
                         })}
                 </div>
             </section>
-            <section className="approach-section">
-                <div className="wrap approach-layout">
-                    <Reveal kind="mask">
-                        <p className="eyebrow">
-                            02 / {t("features_profile_home_20")}
-                        </p>
-                        <h2>
-                            {t("features_profile_home_21")}
-                            <br />
-                            {t("features_profile_home_22")}
-                        </h2>
-                        <p className="lead">{t("features_profile_home_23")}</p>
-                    </Reveal>
-                    <Reveal as="ol" sequence="process" className="process">
-                        {[1, 2, 3, 4, 5].map((step, i) => (
-                            <li key={step}>
-                                <span>0{i + 1}</span>
-                                <div>
-                                    <h3>{t(`home_process_${step}_title`)}</h3>
-                                    <p>
-                                        {t(`home_process_${step}_description`)}
-                                    </p>
-                                </div>
-                            </li>
-                        ))}
-                    </Reveal>
-                </div>
-            </section>
             <section className="section wrap journey-preview">
                 <Reveal kind="mask">
                     <p className="eyebrow">
-                        03 / {t("features_profile_home_24")}
+                        02 / {t("features_profile_home_24")}
                     </p>
                     <h2>
                         {t("features_profile_home_25")}
@@ -209,7 +207,7 @@ export function Home({ locale }: { locale: Locale }) {
             {(publication || activity) && (
                 <section className="section wrap journal-preview">
                     <SectionHeading
-                        number="04"
+                        number="03"
                         title={t("features_profile_home_29")}
                     />
                     <div className="journal-columns">
