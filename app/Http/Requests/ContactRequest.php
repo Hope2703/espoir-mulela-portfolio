@@ -14,6 +14,6 @@ class ContactRequest extends FormRequest
     public function rules(): array
     {
         return ['name' => ['required', 'string', 'min:2', 'max:120'], 'email' => ['required', 'email', 'max:254'],
-            'subject' => ['required', 'string', 'max:180'], 'message' => ['required', 'string', 'min:20', 'max:5000'], 'website' => ['nullable', 'string', 'max:200']];
+            'subject' => ['required', 'string', 'max:180'], 'message' => ['required', 'string', 'min:20', 'max:5000'], 'contact_check' => ['nullable', 'string', 'max:200']];
     }
 }

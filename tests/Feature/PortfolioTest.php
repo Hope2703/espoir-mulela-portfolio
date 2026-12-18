@@ -184,7 +184,7 @@ class PortfolioTest extends TestCase
     {
         Mail::fake();
         $this->from('/contact')->post('/contact', [])->assertSessionHasErrors(['name', 'email', 'subject', 'message']);
-        $data = ['name' => 'Visiteur test', 'email' => 'visitor@example.test', 'subject' => 'Conversation', 'message' => 'Un message de test assez long pour la validation.', 'website' => ''];
+        $data = ['name' => 'Visiteur test', 'email' => 'visitor@example.test', 'subject' => 'Conversation', 'message' => 'Un message de test assez long pour la validation.', 'contact_check' => ''];
         $this->post('/contact', $data)->assertRedirect('/contact')->assertSessionHas('success');
         $this->assertDatabaseHas('contact_messages', ['email' => 'visitor@example.test']);
         Mail::assertSent(ContactMessageReceived::class, fn ($mail) => $mail->hasTo('admin@example.test') && $mail->contact->subject === 'Conversation');
@@ -193,10 +193,12 @@ class PortfolioTest extends TestCase
     public function test_contact_honeypot_and_throttle(): void
     {
         Mail::fake();
-        $data = ['name' => 'Robot', 'email' => 'bot@example.test', 'subject' => 'Test', 'message' => 'Message de test avec honeypot rempli.', 'website' => 'bot.test'];
+        $data = ['name' => 'Robot', 'email' => 'bot@example.test', 'subject' => 'Test', 'message' => 'Message de test avec honeypot rempli.', 'contact_check' => 'bot.test'];
         $this->post('/contact', $data)->assertRedirect();
         $this->assertDatabaseCount('contact_messages', 0);
         Mail::assertNothingSent();
+        // The trap must not be named like a field that browsers autofill.
+        $this->get('/contact')->assertDontSee('name="website"', false);
         for ($i = 0; $i < 2; $i++) {
             $this->post('/contact', $data)->assertRedirect();
         }
