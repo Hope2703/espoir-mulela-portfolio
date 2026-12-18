@@ -10,7 +10,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         email: "",
         subject: "",
         message: "",
-        website: "",
+        contact_check: "",
     });
     return (
         <form
@@ -94,15 +94,23 @@ export function ContactForm({ locale }: { locale: Locale }) {
                     {form.errors.message}
                 </p>
             )}
+            {/* Spam trap: a neutral name and ignore hints so browsers and password managers never autofill it. */}
             <div className="honeypot" aria-hidden="true">
-                <label htmlFor="website">Website</label>
+                <label htmlFor="contact-check">Leave this field empty</label>
                 <input
-                    id="website"
-                    name="website"
+                    id="contact-check"
+                    name="contact_check"
+                    type="text"
                     tabIndex={-1}
                     autoComplete="off"
-                    value={form.data.website}
-                    onChange={(e) => form.setData("website", e.target.value)}
+                    data-1p-ignore
+                    data-lpignore="true"
+                    data-bwignore="true"
+                    data-form-type="other"
+                    value={form.data.contact_check}
+                    onChange={(e) =>
+                        form.setData("contact_check", e.target.value)
+                    }
                 />
             </div>
             <p className="form-hint">{t.privacy}</p>

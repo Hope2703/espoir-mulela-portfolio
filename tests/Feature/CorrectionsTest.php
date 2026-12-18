@@ -141,7 +141,7 @@ class CorrectionsTest extends TestCase
     {
         Mail::fake();
         config(['portfolio.send_confirmation' => true]);
-        $this->post('/contact', ['name' => 'Visiteur test', 'email' => 'visitor@example.test', 'subject' => 'Projet de test', 'message' => 'Un message de test suffisamment détaillé.', 'website' => ''])->assertSessionHasNoErrors();
+        $this->post('/contact', ['name' => 'Visiteur test', 'email' => 'visitor@example.test', 'subject' => 'Projet de test', 'message' => 'Un message de test suffisamment détaillé.', 'contact_check' => ''])->assertSessionHasNoErrors();
         Mail::assertSent(ContactMessageReceived::class, fn ($mail) => $mail->hasTo('admin@example.test'));
         Mail::assertSent(ContactMessageConfirmation::class, fn ($mail) => $mail->hasTo('visitor@example.test'));
         $message = ContactMessage::firstOrFail();

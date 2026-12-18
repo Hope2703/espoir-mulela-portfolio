@@ -13,7 +13,10 @@ class ContactController extends Controller
 {
     public function store(ContactRequest $request)
     {
-        if ($request->filled('website')) {
+        if ($request->filled('contact_check')) {
+            // Spam trap filled: answer like a success but keep a trace (no personal data) for diagnosis.
+            Log::info('Contact message discarded by the spam trap');
+
             return back()->with('success', __('ui.contact_success'));
         }
         $message = ContactMessage::create($request->safe()->only(['name', 'email', 'subject', 'message']));
